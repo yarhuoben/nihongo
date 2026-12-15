@@ -9,7 +9,7 @@ export default defineConfig([
   globalIgnores([
     "dist/**",
     "node_modules/**",
-    "public/ba/vendor/**",
+    "public/ba/**",
     "public/ort/**",
   ]),
   js.configs.recommended,
