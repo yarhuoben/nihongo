@@ -7,12 +7,13 @@ import HomePage from "@/pages/HomePage";
 import KanaPage from "@/pages/KanaPage";
 import NotFoundPage from "@/pages/NotFoundPage";
 import PracticePage from "@/pages/PracticePage";
+import { assetPath } from "@/lib/assetPath";
 
 function useBaEffects() {
   useEffect(() => {
     const script = document.createElement("script");
     script.type = "module";
-    script.src = "/ba/ba-effects-upstream.js";
+    script.src = assetPath("ba/ba-effects-upstream.js");
     script.dataset.baEffectsLoader = "true";
     document.body.appendChild(script);
     return () => {

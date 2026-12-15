@@ -1,8 +1,9 @@
 import type { InferenceSession } from "onnxruntime-web";
+import { assetPath } from "@/lib/assetPath";
 import type { OcrResult, WritingEvaluation, WritingEvaluationInput } from "@/lib/test/types";
 
-const MODEL_PATH = "/models/model.fp16.onnx";
-const LABELS_PATH = "/models/labels.json";
+const MODEL_PATH = assetPath("models/model.fp16.onnx");
+const LABELS_PATH = assetPath("models/labels.json");
 const INPUT_SIZE = 128;
 const INFERENCE_TIMEOUT_MS = 15000;
 
@@ -28,8 +29,8 @@ async function loadSession(): Promise<InferenceSession> {
       .then((ort) => {
         ort.env.wasm.numThreads = 1;
         ort.env.wasm.wasmPaths = {
-          wasm: "/ort/ort-wasm-simd-threaded.wasm",
-          mjs: "/ort/ort-wasm-simd-threaded.mjs",
+          wasm: assetPath("ort/ort-wasm-simd-threaded.wasm"),
+          mjs: assetPath("ort/ort-wasm-simd-threaded.mjs"),
         };
         return ort.InferenceSession.create(MODEL_PATH, {
           executionProviders: ["wasm"],

@@ -32,7 +32,8 @@ function ortPublicMjsPlugin(): Plugin {
   };
 }
 
-export default defineConfig({
+export default defineConfig(({ command, isPreview }) => ({
+  base: command === "build" || isPreview ? "/nihongo/" : "/",
   plugins: [react(), tailwindcss(), ortPublicMjsPlugin()],
   resolve: {
     alias: {
@@ -42,4 +43,4 @@ export default defineConfig({
   server: {
     port: 3000,
   },
-});
+}));

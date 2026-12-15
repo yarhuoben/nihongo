@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { useLocation } from "react-router-dom";
+import { assetPath } from "@/lib/assetPath";
 
 const items = [
   { href: "/", label: "课程目录", icon: "nav-home" },
@@ -22,7 +23,7 @@ export default function BottomNav() {
             aria-current={active ? "page" : undefined}
           >
             <svg className="ba-bottom-nav__icon" aria-hidden="true">
-              <use href={`/ba/bottom-nav-icons.svg#${item.icon}`} />
+              <use href={`${assetPath("ba/bottom-nav-icons.svg")}#${item.icon}`} />
             </svg>
             <span className="ba-bottom-nav__label">{item.label}</span>
           </Link>
@@ -30,13 +31,13 @@ export default function BottomNav() {
       })}
       <button type="button" className="ba-bottom-nav__item" disabled aria-label="错题本（即将开放）">
         <svg className="ba-bottom-nav__icon" aria-hidden="true">
-          <use href="/ba/bottom-nav-icons.svg#nav-resources" />
+          <use href={`${assetPath("ba/bottom-nav-icons.svg")}#nav-resources`} />
         </svg>
         <span className="ba-bottom-nav__label">错题本</span>
       </button>
       <button type="button" className="ba-bottom-nav__item" disabled aria-label="学习记录（即将开放）">
         <svg className="ba-bottom-nav__icon" aria-hidden="true">
-          <use href="/ba/bottom-nav-icons.svg#nav-settings" />
+          <use href={`${assetPath("ba/bottom-nav-icons.svg")}#nav-settings`} />
         </svg>
         <span className="ba-bottom-nav__label">学习记录</span>
       </button>

@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { useLocation } from "react-router-dom";
+import { assetPath } from "@/lib/assetPath";
 
 export default function SiteHeader() {
   const { pathname } = useLocation();
@@ -8,7 +9,7 @@ export default function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 flex flex-wrap items-center gap-3 border-b border-[#d4e8f2] bg-[#ffffffdd] px-4 py-3 shadow-[0_3px_14px_#2d4c7214] backdrop-blur-md sm:px-8">
       <Link to="/" className="flex items-center gap-3" aria-label="霓虹档案首页">
-        <img src="/brand/logo-v2.png" alt="霓虹档案" width={377} height={199} className="h-auto w-28 max-w-full sm:w-35" loading="eager" />
+        <img src={assetPath("brand/logo-v2.png")} alt="霓虹档案" width={377} height={199} className="h-auto w-28 max-w-full sm:w-35" loading="eager" />
       </Link>
       <div className="ml-auto flex items-center gap-3">
         {inCourse ? (
