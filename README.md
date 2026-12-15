@@ -22,11 +22,11 @@ pnpm dev
 
 ## 课程如何加载
 
-- 课程配置位于 `courses/`，每门课一个 TypeScript 模块，通过 `defineKanaCourse` 导出 `Course` 对象；每课同时含平假名与片假名练习项。
-- `courses/index.ts` 是注册表：新配置写好后在此数组登记，即可被课程目录与 `/courses/:courseId` 路由读取。
-- 类型定义见 `lib/courses/types.ts`；分类与查询入口见 `lib/courses/registry.ts`。
-- canvas 字帖封装在 `components/TracingCanvas.tsx`，坐标与绘制工具在 `lib/tracing.ts`。
-- 练习出题、报告与 OCR 逻辑位于 `lib/test/`。
+- 课程配置位于 `src/courses/`，每门课一个 TypeScript 模块，通过 `defineKanaCourse` 导出 `Course` 对象；每课同时含平假名与片假名练习项。
+- `src/courses/index.ts` 是注册表：新配置写好后在此数组登记，即可被课程目录与 `/courses/:courseId` 路由读取。
+- 类型定义见 `src/lib/courses/types.ts`；分类与查询入口见 `src/lib/courses/registry.ts`。
+- canvas 字帖封装在 `src/components/TracingCanvas.tsx`，坐标与绘制工具在 `src/lib/tracing.ts`。
+- 练习出题、报告与 OCR 逻辑位于 `src/lib/test/`。
 
 ## 静态资源与 OCR
 

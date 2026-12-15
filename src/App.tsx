@@ -2,11 +2,11 @@ import { useEffect } from "react";
 import { Route, Routes } from "react-router-dom";
 import BottomNav from "@/components/BottomNav";
 import SiteHeader from "@/components/SiteHeader";
-import CoursePage from "@/src/pages/CoursePage";
-import HomePage from "@/src/pages/HomePage";
-import KanaPage from "@/src/pages/KanaPage";
-import NotFoundPage from "@/src/pages/NotFoundPage";
-import PracticePage from "@/src/pages/PracticePage";
+import CoursePage from "@/pages/CoursePage";
+import HomePage from "@/pages/HomePage";
+import KanaPage from "@/pages/KanaPage";
+import NotFoundPage from "@/pages/NotFoundPage";
+import PracticePage from "@/pages/PracticePage";
 
 function useBaEffects() {
   useEffect(() => {

@@ -1,7 +1,7 @@
 import { useParams } from "react-router-dom";
 import CourseWorkbench from "@/components/CourseWorkbench";
 import { getCourseById } from "@/lib/courses/registry";
-import NotFoundPage from "@/src/pages/NotFoundPage";
+import NotFoundPage from "@/pages/NotFoundPage";
 
 export default function CoursePage() {
   const { courseId } = useParams();
