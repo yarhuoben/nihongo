@@ -1,0 +1,67 @@
+@import "./ba.css";
+@import "./ba-variants.css";
+@import "tailwindcss";
+
+:root {
+  --ba-bottom-nav-height: 78px;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: #eaf4fb;
+  color: #2d4664;
+  font-family: "Noto Sans", "BA Rounded", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+}
+
+.ba-main {
+  padding-bottom: calc(var(--ba-bottom-nav-height, 78px) + 1.5rem);
+}
+
+.ba-title-cn {
+  font-family: "BA Rounded", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.ba-subtle-code {
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.ba-theme button.ba-bottom-nav__item {
+  font-family: "BA Rounded", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #4b6c80;
+  text-decoration: none;
+}
+
+@keyframes ba-choice-hint-breathe {
+  0%,
+  100% {
+    background-color: #d9f2ff;
+  }
+
+  50% {
+    background-color: #ffd340;
+  }
+}
+
+.ba-choice-hint-flash::before {
+  animation: ba-choice-hint-breathe 0.5s ease-in-out 4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ba-theme *,
+  .ba-theme *::before,
+  .ba-theme *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

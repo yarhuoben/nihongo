@@ -1,0 +1,42 @@
+import { defineKanaCourse } from "./_helpers";
+
+export const kanaDakuten = defineKanaCourse(
+  {
+    id: "kana-dakuten",
+    title: "浊音与半浊音",
+    description: "在か、さ、た、は行加浊点（が、ざ、だ、ば行）或半浊点（ぱ行）。",
+    badge: "扩展 02",
+    tracing: { enabled: false },
+    video: {
+      type: "iframe",
+      src: "//player.bilibili.com/player.html?isOutside=true&bvid=BV1PM9YBvEQs&p=15",
+    },
+  },
+  [
+    ["が", "ga"],
+    ["ぎ", "gi"],
+    ["ぐ", "gu"],
+    ["げ", "ge"],
+    ["ご", "go"],
+    ["ざ", "za"],
+    ["じ", "ji"],
+    ["ず", "zu"],
+    ["ぜ", "ze"],
+    ["ぞ", "zo"],
+    ["だ", "da"],
+    ["ぢ", "dji"],
+    ["づ", "dzu"],
+    ["で", "de"],
+    ["ど", "do"],
+    ["ば", "ba"],
+    ["び", "bi"],
+    ["ぶ", "bu"],
+    ["べ", "be"],
+    ["ぼ", "bo"],
+    ["ぱ", "pa"],
+    ["ぴ", "pi"],
+    ["ぷ", "pu"],
+    ["ぺ", "pe"],
+    ["ぽ", "po"],
+  ],
+);
