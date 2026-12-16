@@ -21,6 +21,17 @@ interface BuildInput {
 }
 
 const OPTION_COUNT = 4;
+const AUDIO_ALIAS_GROUPS: readonly (readonly string[])[] = [
+  ["o", "wo"],
+  ["ja", "dya"],
+  ["ju", "dyu"],
+  ["jo", "dyo"],
+];
+
+function audioAliasKey(romaji: string): string | null {
+  const index = AUDIO_ALIAS_GROUPS.findIndex(group => group.includes(romaji));
+  return index === -1 ? null : String(index);
+}
 
 export function createSeededRandom(seed: number): () => number {
   let state = seed >>> 0;
@@ -51,12 +62,20 @@ function findCounterpart(item: PoolItem, pool: readonly PoolItem[]): PoolItem | 
   return pool.find((candidate) => candidate.romaji === item.romaji && candidate.type === opposite(item.type));
 }
 
-function buildOptions(answer: PoolItem, pool: readonly PoolItem[], rng: () => number, excludeRomaji: boolean): QuestionOption[] {
+function buildOptions(
+  answer: PoolItem,
+  pool: readonly PoolItem[],
+  rng: () => number,
+  excludeRomaji: boolean,
+  audioMode = false,
+): QuestionOption[] {
+  const answerAudioAlias = audioMode ? audioAliasKey(answer.romaji) : null;
   const candidates = shuffle(
     pool.filter((candidate) => {
       if (candidate.id === answer.id) return false;
       if (candidate.char === answer.char) return false;
       if (excludeRomaji && candidate.romaji === answer.romaji) return false;
+      if (answerAudioAlias !== null && audioAliasKey(candidate.romaji) === answerAudioAlias) return false;
       return true;
     }),
     rng,
@@ -93,7 +112,7 @@ function choiceCandidates(item: PoolItem, pool: readonly PoolItem[], rng: () => 
     prompt: item.romaji,
     promptHint: audioMode ? "请听读音选择对应的假名" : "请选择对应的假名",
     promptMode: audioMode ? "audio" : "text",
-    options: buildOptions(item, pool, rng, true),
+    options: buildOptions(item, pool, rng, true, audioMode),
     answerOptionId: item.id,
   });
 
