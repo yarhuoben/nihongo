@@ -36,6 +36,7 @@ export interface WritingQuestion extends BaseQuestion {
   subtype: "kana-pair" | "romaji-target";
   targetChar: string;
   targetType: KanaType;
+  acceptedChars?: string[];
 }
 
 export type Question = ChoiceQuestion | FillQuestion | WritingQuestion;

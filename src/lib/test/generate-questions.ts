@@ -33,6 +33,11 @@ function audioAliasKey(romaji: string): string | null {
   return index === -1 ? null : String(index);
 }
 
+function audioAliasRomaji(romaji: string): string[] {
+  const group = AUDIO_ALIAS_GROUPS.find(items => items.includes(romaji));
+  return group ? group.filter(item => item !== romaji) : [];
+}
+
 export function createSeededRandom(seed: number): () => number {
   let state = seed >>> 0;
   return () => {
@@ -133,6 +138,13 @@ function fillCandidate(item: PoolItem): FillQuestion {
 function writingCandidates(item: PoolItem, pool: readonly PoolItem[], audioMode: boolean): WritingQuestion[] {
   const questions: WritingQuestion[] = [];
   const counterpart = findCounterpart(item, pool);
+  const acceptedChars = [item.char];
+  if (audioMode) {
+    audioAliasRomaji(item.romaji).forEach((romaji) => {
+      const aliasItem = pool.find(candidate => candidate.romaji === romaji && candidate.type === item.type);
+      if (aliasItem && !acceptedChars.includes(aliasItem.char)) acceptedChars.push(aliasItem.char);
+    });
+  }
 
   if (counterpart) {
     questions.push({
@@ -144,6 +156,7 @@ function writingCandidates(item: PoolItem, pool: readonly PoolItem[], audioMode:
       promptHint: `请书写对应的${counterpart.type === "hira" ? "平假名" : "片假名"}`,
       targetChar: counterpart.char,
       targetType: counterpart.type,
+      acceptedChars: [counterpart.char],
     });
   }
 
@@ -159,6 +172,7 @@ function writingCandidates(item: PoolItem, pool: readonly PoolItem[], audioMode:
     promptMode: audioMode ? "audio" : "text",
     targetChar: item.char,
     targetType: item.type,
+    acceptedChars,
   });
 
   return questions;

@@ -121,7 +121,8 @@ export async function evaluateHandwriting(input: WritingEvaluationInput): Promis
     const recognizedChar = labels[bestIndex]?.char ?? "";
     if (!recognizedChar) return failedResult("标签解析失败");
     const confidence = probabilities[bestIndex];
-    const status: OcrResult["status"] = recognizedChar === input.question.targetChar ? "correct" : "wrong";
+    const acceptedChars = input.question.acceptedChars ?? [input.question.targetChar];
+    const status: OcrResult["status"] = acceptedChars.includes(recognizedChar) ? "correct" : "wrong";
     const ocr: OcrResult = { recognizedChar, confidence, status };
     return {
       accepted: status === "correct",
