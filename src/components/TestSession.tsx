@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { QuestionAnswer, QuizBuildResult } from "@/lib/test/types";
 import { buildReport } from "@/lib/test/report";
+import { createSessionId, savePracticeReport } from "@/lib/db/learning-service";
 import ChoiceQuestion from "@/components/test/ChoiceQuestion";
 import FillQuestion from "@/components/test/FillQuestion";
 import WritingQuestion, { type WritingQuestionHandle } from "@/components/test/WritingQuestion";
@@ -29,6 +30,10 @@ export default function TestSession({ quiz, onRegenerate }: TestSessionProps) {
   const [busy, setBusy] = useState(false);
   const writingRef = useRef<WritingQuestionHandle>(null);
   const hintTimerRef = useRef<number | null>(null);
+  const sessionIdRef = useRef<string | null>(null);
+  const persistedRef = useRef(false);
+
+  if (sessionIdRef.current === null) sessionIdRef.current = createSessionId();
 
   const clearHintTimer = useCallback(() => {
     if (hintTimerRef.current === null) return;
@@ -37,6 +42,16 @@ export default function TestSession({ quiz, onRegenerate }: TestSessionProps) {
   }, []);
 
   useEffect(() => clearHintTimer, [clearHintTimer]);
+
+  useEffect(() => {
+    if (!finished || persistedRef.current || !sessionIdRef.current) return;
+    persistedRef.current = true;
+    void savePracticeReport({
+      quiz,
+      report: buildReport(quiz.questions, answers),
+      sessionId: sessionIdRef.current,
+    });
+  }, [finished, quiz, answers]);
 
   const question = quiz.questions[currentIndex];
   const handleAnswered = useCallback(

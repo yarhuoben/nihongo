@@ -5,8 +5,11 @@ import SiteHeader from "@/components/SiteHeader";
 import CoursePage from "@/pages/CoursePage";
 import HomePage from "@/pages/HomePage";
 import KanaPage from "@/pages/KanaPage";
+import LearningRecordsPage from "@/pages/LearningRecordsPage";
 import NotFoundPage from "@/pages/NotFoundPage";
 import PracticePage from "@/pages/PracticePage";
+import PracticeRecordDetailPage from "@/pages/PracticeRecordDetailPage";
+import WrongBookPage from "@/pages/WrongBookPage";
 import { assetPath } from "@/lib/assetPath";
 
 function useBaEffects() {
@@ -33,6 +36,9 @@ export default function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/kana" element={<KanaPage />} />
           <Route path="/practice" element={<PracticePage />} />
+          <Route path="/wrong-book" element={<WrongBookPage />} />
+          <Route path="/learning-records" element={<LearningRecordsPage />} />
+          <Route path="/learning-records/:sessionId" element={<PracticeRecordDetailPage />} />
           <Route path="/courses/:courseId" element={<CoursePage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>

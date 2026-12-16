@@ -2,6 +2,47 @@
 @import "./ba-variants.css";
 @import "tailwindcss";
 
+.ba-button[aria-disabled="true"] {
+  --ba-button-fill: #dce3e9;
+  color: #617386;
+  cursor: not-allowed;
+}
+
+.ba-button[aria-disabled="true"]::after {
+  display: none;
+}
+
+.ba-button[aria-disabled="true"]::before {
+  box-shadow: none;
+}
+
+.ba-toast--top {
+  top: 18vh;
+  top: 18dvh;
+  bottom: auto;
+  z-index: 80;
+  font-weight: 800;
+  animation: ba-toast-enter 180ms ease-out;
+}
+
+@keyframes ba-toast-enter {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 0.5rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ba-toast--top {
+    animation: none;
+  }
+}
+
 :root {
   --ba-bottom-nav-height: 78px;
 }
@@ -43,6 +84,7 @@ body {
 }
 
 @keyframes ba-choice-hint-breathe {
+
   0%,
   100% {
     background-color: #d9f2ff;
@@ -58,6 +100,7 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .ba-theme *,
   .ba-theme *::before,
   .ba-theme *::after {

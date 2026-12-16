@@ -5,6 +5,8 @@ import { assetPath } from "@/lib/assetPath";
 const items = [
   { href: "/", label: "课程目录", icon: "nav-home" },
   { href: "/kana", label: "五十音", icon: "nav-missions" },
+  { href: "/wrong-book", label: "错题本", icon: "nav-resources" },
+  { href: "/learning-records", label: "学习记录", icon: "nav-settings" },
 ] as const;
 
 export default function BottomNav() {
@@ -29,18 +31,6 @@ export default function BottomNav() {
           </Link>
         );
       })}
-      <button type="button" className="ba-bottom-nav__item" disabled aria-label="错题本（即将开放）">
-        <svg className="ba-bottom-nav__icon" aria-hidden="true">
-          <use href={`${assetPath("ba/bottom-nav-icons.svg")}#nav-resources`} />
-        </svg>
-        <span className="ba-bottom-nav__label">错题本</span>
-      </button>
-      <button type="button" className="ba-bottom-nav__item" disabled aria-label="学习记录（即将开放）">
-        <svg className="ba-bottom-nav__icon" aria-hidden="true">
-          <use href={`${assetPath("ba/bottom-nav-icons.svg")}#nav-settings`} />
-        </svg>
-        <span className="ba-bottom-nav__label">学习记录</span>
-      </button>
     </nav>
   );
 }

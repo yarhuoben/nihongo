@@ -1,4 +1,5 @@
 import type { Course } from "@/lib/courses/types";
+import { PersistentProgressStore } from "@/lib/progress/persistent-progress-store";
 
 /** 可替换的进度存储抽象：后续可接 localStorage、API 或数据库，无需改动业务组件。 */
 export interface ProgressStore {
@@ -43,6 +44,10 @@ export class InMemoryProgressStore implements ProgressStore {
   }
 }
 
+let sharedStore: PersistentProgressStore | null = null;
+
 export function createProgressStore(courses: Course[]): ProgressStore {
-  return new InMemoryProgressStore(courses);
+  if (!sharedStore) sharedStore = new PersistentProgressStore();
+  sharedStore.registerCourses(courses);
+  return sharedStore;
 }

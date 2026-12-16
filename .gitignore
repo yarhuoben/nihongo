@@ -6,3 +6,4 @@ vite.config.d.ts
 *.local
 pnpm-debug.log*
 .DS_Store
+.codebuddy/

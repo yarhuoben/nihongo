@@ -31,11 +31,10 @@ interface TracingCanvasProps {
   brushWidth: number;
   guideVisible: boolean;
   onStrokeCountChange?: (count: number) => void;
-  onPractice?: () => void;
 }
 
 const TracingCanvas = forwardRef<TracingCanvasHandle, TracingCanvasProps>(function TracingCanvas(
-  { char, brushWidth, guideVisible, onStrokeCountChange, onPractice },
+  { char, brushWidth, guideVisible, onStrokeCountChange },
   ref,
 ) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -172,7 +171,6 @@ const TracingCanvas = forwardRef<TracingCanvasHandle, TracingCanvasProps>(functi
       strokesRef.current = [...strokesRef.current, stroke];
       flushInk();
       onStrokeCountChange?.(strokesRef.current.length);
-      onPractice?.();
     }
   };
 

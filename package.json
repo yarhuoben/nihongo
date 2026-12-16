@@ -12,6 +12,7 @@
     "copy:ort": "node scripts/copy-ort-assets.mjs"
   },
   "dependencies": {
+    "dexie": "^4.4.7",
     "onnxruntime-web": "^1.31.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
