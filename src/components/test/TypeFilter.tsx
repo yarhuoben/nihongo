@@ -29,15 +29,15 @@ export default function TypeFilter({ enabledTypes, audioMode, onToggleType, onTo
             </label>
           );
         })}
-        <label className="flex min-h-11 cursor-pointer items-center gap-2 font-bold text-[#2d4664]">
-          <input type="checkbox" checked={audioMode} onChange={onToggleAudioMode} className="h-5 w-5 accent-[#72daff]" aria-label="启用听读音提示" />
+        <label className="ba-switch">
+          <input type="checkbox" role="switch" checked={audioMode} onChange={onToggleAudioMode} aria-label="启用听读音提示" />
           听力
         </label>
       </fieldset>
       <button type="button" className="ba-button ba-button--sm ba-button--flat ba-button--secondary ml-auto" onClick={onRegenerate}>
         重新生成
       </button>
-      <p className="ba-help w-full">至少选择一种题型；听力仅把罗马音题干切换为音频，不单独生成题目。调整后点击「重新生成」应用并回到第一题。</p>
+      <p className="ba-help w-full">至少选择一种题型；听力关闭后不再生成音频相关题目。调整后点击「重新生成」应用。</p>
     </section>
   );
 }

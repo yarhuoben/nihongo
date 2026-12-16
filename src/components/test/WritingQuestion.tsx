@@ -25,11 +25,9 @@ const WritingQuestion = forwardRef<WritingQuestionHandle, WritingQuestionProps>(
   const canvasRef = useRef<TracingCanvasHandle>(null);
   const audioPrompt = question.subtype === "romaji-target" && question.promptMode === "audio";
   const [strokeCount, setStrokeCount] = useState(0);
-  const [evaluation, setEvaluation] = useState<WritingEvaluation | null>(null);
 
   const handleStrokeCountChange = (count: number) => {
     setStrokeCount(count);
-    setEvaluation(null);
     onAnswered({
       value: count > 0 ? "已书写" : "",
       strokes: canvasRef.current?.getStrokes() ?? [],
@@ -43,7 +41,6 @@ const WritingQuestion = forwardRef<WritingQuestionHandle, WritingQuestionProps>(
       strokes: canvasRef.current?.getStrokes() ?? [],
       imageData,
     });
-    setEvaluation(result);
     onAnswered({
       value: result.ocr?.recognizedChar ?? (result.ocr?.status === "failed" ? "识别失败" : "已书写"),
       correct: result.ocr?.status === "correct",
@@ -80,24 +77,19 @@ const WritingQuestion = forwardRef<WritingQuestionHandle, WritingQuestionProps>(
         <button
           type="button"
           className="ba-button ba-button--sm ba-button--flat ba-button--secondary"
-          onClick={() => canvasRef.current?.clear()}
+          onClick={() => canvasRef.current?.undo()}
+          disabled={strokeCount === 0}
         >
-          清空画布
+          撤回一笔
         </button>
         <button
           type="button"
           className="ba-button ba-button--sm ba-button--flat ba-button--secondary"
-          onClick={evaluate}
-          disabled={strokeCount === 0}
+          onClick={() => canvasRef.current?.clear()}
         >
-          立即识别
+          清空画布
         </button>
       </div>
-      {evaluation?.feedback ? (
-        <p className={`text-center text-sm font-bold ${evaluation.ocr?.status === "wrong" || evaluation.ocr?.status === "failed" ? "text-[#913333]" : "text-[#168dc3]"}`}>
-          {evaluation.feedback}
-        </p>
-      ) : null}
       <p className="ba-help text-center">点击下一题时会自动识别，结果会写入练习报告。</p>
     </div>
   );
