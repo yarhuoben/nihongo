@@ -6,6 +6,7 @@ import FillQuestion from "@/components/test/FillQuestion";
 import WritingQuestion, { type WritingQuestionHandle } from "@/components/test/WritingQuestion";
 import TestActions from "@/components/test/TestActions";
 import WritingPreview from "@/components/test/WritingPreview";
+import AudioPromptButton from "@/components/test/AudioPromptButton";
 
 interface TestSessionProps {
   quiz: QuizBuildResult;
@@ -96,6 +97,7 @@ export default function TestSession({ quiz, onRegenerate }: TestSessionProps) {
         <div className="flex flex-col gap-3">
           {report.rows.map(row => {
             const wrongChoiceOrFill = row.status === "wrong" && row.type !== "writing";
+            const hasOptionAnswers = row.type === "choice";
             const resultBorder = row.status === "correct" ? "border-[#2d7d55]/40" : row.status === "wrong" ? "border-[#c94c4c]/40" : "border-[#dce9f2]";
             return (
               <article key={row.id} className={`flex flex-col gap-3 rounded-[7px] border-2 bg-white p-4 shadow-[0_2px_8px_#2d4c720d] ${resultBorder}`}>
@@ -108,7 +110,13 @@ export default function TestSession({ quiz, onRegenerate }: TestSessionProps) {
                 <div className="flex flex-col gap-1">
                   <span className="ba-subtle-code text-xs font-bold text-[#466397]">题目</span>
                   {row.promptHint ? <p className="m-0 text-sm font-bold text-[#466397]">{row.promptHint}</p> : null}
-                  <p className="m-0 break-all text-3xl font-bold text-[#2d4664]">{row.prompt}</p>
+                  {row.promptMode === "audio" ? (
+                    <div className="mt-2">
+                      <AudioPromptButton prompt={row.prompt} size="sm" label={`播放第 ${row.number} 题读音`} />
+                    </div>
+                  ) : (
+                    <p className="m-0 break-all text-3xl font-bold text-[#2d4664]">{row.prompt}</p>
+                  )}
                 </div>
 
                 {row.options?.length ? (
@@ -140,7 +148,7 @@ export default function TestSession({ quiz, onRegenerate }: TestSessionProps) {
                       <p className="m-0">你的作答：{row.userAnswer}</p>
                     </div>
                   </div>
-                ) : row.type === "choice" ? null : (
+                ) : hasOptionAnswers ? null : (
                   <dl className="grid gap-2 text-sm text-[#4c5866] sm:grid-cols-2">
                     <div className="flex flex-col gap-1">
                       <dt className="font-bold text-[#466397]">你的答案</dt>

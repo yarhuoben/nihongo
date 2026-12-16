@@ -16,6 +16,7 @@ interface BuildInput {
   courses: Course[];
   rowIds: string[];
   enabledTypes: QuestionType[];
+  audioMode: boolean;
   rng?: () => number;
 }
 
@@ -67,7 +68,7 @@ function buildOptions(answer: PoolItem, pool: readonly PoolItem[], rng: () => nu
   return shuffle([answer, ...unique.slice(0, OPTION_COUNT - 1)], rng).map(optionOf);
 }
 
-function choiceCandidates(item: PoolItem, pool: readonly PoolItem[], rng: () => number): ChoiceQuestion[] {
+function choiceCandidates(item: PoolItem, pool: readonly PoolItem[], rng: () => number, audioMode: boolean): ChoiceQuestion[] {
   const questions: ChoiceQuestion[] = [];
   const counterpart = findCounterpart(item, pool);
 
@@ -90,7 +91,8 @@ function choiceCandidates(item: PoolItem, pool: readonly PoolItem[], rng: () => 
     subtype: "romaji-kana",
     sourceItemId: item.id,
     prompt: item.romaji,
-    promptHint: "请选择对应的假名",
+    promptHint: audioMode ? "请听读音选择对应的假名" : "请选择对应的假名",
+    promptMode: audioMode ? "audio" : "text",
     options: buildOptions(item, pool, rng, true),
     answerOptionId: item.id,
   });
@@ -109,7 +111,7 @@ function fillCandidate(item: PoolItem): FillQuestion {
   };
 }
 
-function writingCandidates(item: PoolItem, pool: readonly PoolItem[]): WritingQuestion[] {
+function writingCandidates(item: PoolItem, pool: readonly PoolItem[], audioMode: boolean): WritingQuestion[] {
   const questions: WritingQuestion[] = [];
   const counterpart = findCounterpart(item, pool);
 
@@ -132,7 +134,10 @@ function writingCandidates(item: PoolItem, pool: readonly PoolItem[]): WritingQu
     subtype: "romaji-target",
     sourceItemId: item.id,
     prompt: item.romaji,
-    promptHint: `请用${item.type === "hira" ? "平假名" : "片假名"}书写`,
+    promptHint: audioMode
+      ? `请听读音，用${item.type === "hira" ? "平假名" : "片假名"}书写`
+      : `请用${item.type === "hira" ? "平假名" : "片假名"}书写`,
+    promptMode: audioMode ? "audio" : "text",
     targetChar: item.char,
     targetType: item.type,
   });
@@ -156,9 +161,9 @@ export function buildQuestions(input: BuildInput): QuizBuildResult {
   const candidates: Question[] = [];
 
   pool.forEach((item) => {
-    if (enabled.has("choice")) candidates.push(...choiceCandidates(item, pool, rng));
+    if (enabled.has("choice")) candidates.push(...choiceCandidates(item, pool, rng, input.audioMode));
     if (enabled.has("fill")) candidates.push(fillCandidate(item));
-    if (enabled.has("writing")) candidates.push(...writingCandidates(item, pool));
+    if (enabled.has("writing")) candidates.push(...writingCandidates(item, pool, input.audioMode));
   });
 
   const count = Math.min(questionCount(pool.length), candidates.length);

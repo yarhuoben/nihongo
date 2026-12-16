@@ -1,5 +1,5 @@
 import type { TraceStroke } from "@/lib/tracing";
-import type { OcrResult, Question, QuestionAnswer, QuestionOption, QuestionType } from "@/lib/test/types";
+import type { OcrResult, PromptMode, Question, QuestionAnswer, QuestionOption, QuestionType } from "@/lib/test/types";
 
 export interface ReportRow {
   id: string;
@@ -8,6 +8,7 @@ export interface ReportRow {
   typeLabel: string;
   prompt: string;
   promptHint?: string;
+  promptMode?: PromptMode;
   options?: QuestionOption[];
   userAnswer: string;
   correctAnswer: string;
@@ -58,6 +59,7 @@ export function buildReport(questions: Question[], answers: Record<string, Quest
     typeLabel: typeLabels[question.type],
     prompt: question.prompt,
     promptHint: question.promptHint,
+    promptMode: question.promptMode,
     options: question.type === "choice" ? question.options : undefined,
     userAnswer: answers[question.id]?.value || "—",
     correctAnswer: correctAnswerOf(question),

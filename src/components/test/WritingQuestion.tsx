@@ -1,5 +1,6 @@
 import { forwardRef, useCallback, useImperativeHandle, useRef, useState } from "react";
 import TracingCanvas, { type TracingCanvasHandle } from "@/components/TracingCanvas";
+import AudioPromptButton from "@/components/test/AudioPromptButton";
 import { defaultWritingEvaluator } from "@/lib/test/answers";
 import type {
   QuestionAnswer,
@@ -22,6 +23,7 @@ const WritingQuestion = forwardRef<WritingQuestionHandle, WritingQuestionProps>(
   ref,
 ) {
   const canvasRef = useRef<TracingCanvasHandle>(null);
+  const audioPrompt = question.subtype === "romaji-target" && question.promptMode === "audio";
   const [strokeCount, setStrokeCount] = useState(0);
   const [evaluation, setEvaluation] = useState<WritingEvaluation | null>(null);
 
@@ -57,7 +59,14 @@ const WritingQuestion = forwardRef<WritingQuestionHandle, WritingQuestionProps>(
     <div className="flex flex-col gap-5">
       <div className="text-center">
         <p className="ba-subtle-code m-0 text-sm font-bold text-[#466397]">{question.promptHint}</p>
-        <p className="m-0 break-all text-4xl font-bold text-[#2d4664]">{question.prompt}</p>
+        {audioPrompt ? (
+          <div className="mt-3 flex flex-col items-center gap-2">
+            <AudioPromptButton prompt={question.prompt} />
+            <p className="ba-help m-0 text-xs">可重复播放</p>
+          </div>
+        ) : (
+          <p className="m-0 break-all text-4xl font-bold text-[#2d4664]">{question.prompt}</p>
+        )}
       </div>
       <TracingCanvas
         key={question.id}

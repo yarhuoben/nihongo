@@ -6,6 +6,8 @@ import KanaPicker from "@/components/KanaPicker";
 import CourseVideo from "@/components/CourseVideo";
 import TracingCanvas, { type TracingCanvasHandle } from "@/components/TracingCanvas";
 import TracingControls from "@/components/TracingControls";
+import { useAudioPlayer } from "@/hooks/useAudioPlayer";
+import { assetPath } from "@/lib/assetPath";
 
 export default function CourseWorkbench({ course }: { course: Course }) {
   const tracingConfig = course.tracing;
@@ -15,6 +17,7 @@ export default function CourseWorkbench({ course }: { course: Course }) {
   const [guideVisible, setGuideVisible] = useState(tracingConfig?.showGuide ?? true);
   const [strokeCount, setStrokeCount] = useState(0);
   const canvasRef = useRef<TracingCanvasHandle>(null);
+  const { play } = useAudioPlayer();
   const progressStore = useMemo(() => createProgressStore([course]), [course]);
 
   const subscribe = useCallback((listener: () => void) => progressStore.subscribe(listener), [progressStore]);
@@ -33,6 +36,11 @@ export default function CourseWorkbench({ course }: { course: Course }) {
     if (!activeItem) return;
     const index = course.items.findIndex(item => item.id === activeItem.id);
     handleSelect(course.items[(index + 1) % course.items.length].id);
+  };
+
+  const handlePlayPronunciation = () => {
+    if (!activeItem) return;
+    play(assetPath(`audio/${activeItem.romaji}.wav`));
   };
 
   return (
@@ -66,6 +74,18 @@ export default function CourseWorkbench({ course }: { course: Course }) {
                 <div className="flex flex-wrap items-center gap-2">
                   <h2 className="ba-title-cn text-lg text-[#2d4c72]">字帖 · {activeItem.char}</h2>
                   <span className="ba-tag ba-subtle-code">{activeItem.romaji}</span>
+                  <button
+                    type="button"
+                    className="ba-button ba-button--sm ba-button--flat ba-button--secondary ba-button--icon ml-auto shrink-0"
+                    onClick={handlePlayPronunciation}
+                    aria-label={`播放 ${activeItem.char} 的读音`}
+                    title="播放读音"
+                  >
+                    <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M4 9v6h4l5 4V5L8 9H4Z" fill="#2d4664" />
+                      <path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" stroke="#168dc3" strokeWidth="1.8" strokeLinecap="round" />
+                    </svg>
+                  </button>
                 </div>
                 <TracingCanvas ref={canvasRef} char={activeItem.char} brushWidth={brushWidth} guideVisible={guideVisible} onStrokeCountChange={setStrokeCount} onPractice={() => progressStore.markPracticed(course.id, activeItem.id)} />
                 <p className="ba-help">{activeItem.hint ?? (tracingConfig?.showGuide === false ? `参考上方假名 ${activeItem.char}（${activeItem.romaji}）在米字格中书写，写完可撤销或清空重来。` : `沿着淡色 ${activeItem.char} 的字形自由描红，写完可撤销或清空重来。`)}</p>
@@ -106,10 +126,22 @@ export default function CourseWorkbench({ course }: { course: Course }) {
             </div>
           ) : (
             <section className="ba-panel flex flex-col items-center gap-4 py-10">
-              <div className="flex flex-wrap items-center gap-2">
+              <div className="flex w-full flex-wrap items-center gap-2">
                 <h2 className="ba-title-cn text-lg text-[#2d4c72]">假名展示 · {activeItem.char}</h2>
                 <span className="ba-tag ba-subtle-code">{activeItem.romaji}</span>
                 <span className="ba-tag ba-subtle-code">{activeItem.type === "kata" ? "片假名" : "平假名"}</span>
+                <button
+                  type="button"
+                  className="ba-button ba-button--sm ba-button--flat ba-button--secondary ba-button--icon ml-auto shrink-0"
+                  onClick={handlePlayPronunciation}
+                  aria-label={`播放 ${activeItem.char} 的读音`}
+                  title="播放读音"
+                >
+                  <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M4 9v6h4l5 4V5L8 9H4Z" fill="#2d4664" />
+                    <path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" stroke="#168dc3" strokeWidth="1.8" strokeLinecap="round" />
+                  </svg>
+                </button>
               </div>
               <div className="flex aspect-square w-full max-w-80 items-center justify-center rounded-md border-[3px] border-[#72daff] bg-white text-[7rem] font-bold leading-none text-[#2d4664] shadow-[0_4px_0_#52616c66]">{activeItem.char}</div>
               <button type="button" className="ba-button ba-button--flat" onClick={handleNext}>

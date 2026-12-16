@@ -2,6 +2,7 @@ import type { TraceStroke } from "@/lib/tracing";
 
 export type QuestionType = "choice" | "fill" | "writing";
 export type KanaType = "hira" | "kata";
+export type PromptMode = "text" | "audio";
 
 export interface QuestionOption {
   id: string;
@@ -15,6 +16,7 @@ export interface BaseQuestion {
   sourceItemId: string;
   prompt: string;
   promptHint?: string;
+  promptMode?: PromptMode;
 }
 
 export interface ChoiceQuestion extends BaseQuestion {

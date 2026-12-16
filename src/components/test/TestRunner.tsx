@@ -14,6 +14,8 @@ export default function TestRunner({ courses }: { courses: Course[] }) {
   const [searchParams] = useSearchParams();
   const [selectedTypes, setSelectedTypes] = useState<QuestionType[]>(allTypes);
   const [appliedTypes, setAppliedTypes] = useState<QuestionType[]>(allTypes);
+  const [selectedAudioMode, setSelectedAudioMode] = useState(true);
+  const [appliedAudioMode, setAppliedAudioMode] = useState(true);
   const [generation, setGeneration] = useState(0);
 
   const rowIds = useMemo(
@@ -22,14 +24,20 @@ export default function TestRunner({ courses }: { courses: Course[] }) {
   );
 
   const quiz = useMemo(() => {
-    const seed = `${rowIds.join(",")}|${appliedTypes.join(",")}|${generation}`;
+    const seed = `${rowIds.join(",")}|${appliedTypes.join(",")}|${appliedAudioMode ? "audio" : "text"}|${generation}`;
     let hash = 2166136261;
     for (let i = 0; i < seed.length; i += 1) {
       hash ^= seed.charCodeAt(i);
       hash = Math.imul(hash, 16777619);
     }
-    return buildQuestions({ courses, rowIds, enabledTypes: appliedTypes, rng: createSeededRandom(hash >>> 0) });
-  }, [courses, rowIds, appliedTypes, generation]);
+    return buildQuestions({
+      courses,
+      rowIds,
+      enabledTypes: appliedTypes,
+      audioMode: appliedAudioMode,
+      rng: createSeededRandom(hash >>> 0),
+    });
+  }, [courses, rowIds, appliedTypes, appliedAudioMode, generation]);
 
   const hasWritingQuestion = quiz.questions.some((question) => question.type === "writing");
 
@@ -48,6 +56,7 @@ export default function TestRunner({ courses }: { courses: Course[] }) {
 
   const regenerate = () => {
     setAppliedTypes([...selectedTypes]);
+    setAppliedAudioMode(selectedAudioMode);
     setGeneration((value) => value + 1);
   };
 
@@ -70,9 +79,15 @@ export default function TestRunner({ courses }: { courses: Course[] }) {
         <section className="ba-panel flex flex-col gap-3">
           <span className="ba-tag self-start">PRACTICE</span>
           <h1 className="ba-title-cn text-3xl text-[#2d4c72]">假名练习</h1>
-          <p className="text-sm text-[#4c5866]">题库已就绪，但当前没有选中的题型。请至少启用一种题型。</p>
+          <p className="text-sm text-[#4c5866]">题库已就绪，但当前没有可用的题目。请检查题型设置。</p>
         </section>
-        <TypeFilter enabledTypes={selectedTypes} onToggle={toggleType} onRegenerate={regenerate} />
+        <TypeFilter
+          enabledTypes={selectedTypes}
+          audioMode={selectedAudioMode}
+          onToggleType={toggleType}
+          onToggleAudioMode={() => setSelectedAudioMode((value) => !value)}
+          onRegenerate={regenerate}
+        />
       </div>
     );
   }
@@ -88,7 +103,13 @@ export default function TestRunner({ courses }: { courses: Course[] }) {
         <Link to="/kana" className="ba-button ba-button--sm ba-button--flat ba-button--secondary ml-auto">返回五十音图</Link>
       </section>
 
-      <TypeFilter enabledTypes={selectedTypes} onToggle={toggleType} onRegenerate={regenerate} />
+      <TypeFilter
+        enabledTypes={selectedTypes}
+        audioMode={selectedAudioMode}
+        onToggleType={toggleType}
+        onToggleAudioMode={() => setSelectedAudioMode((value) => !value)}
+        onRegenerate={regenerate}
+      />
       <TestSession key={`${generation}-${quiz.questions.map((item) => item.id).join(",")}`} quiz={quiz} onRegenerate={regenerate} />
     </div>
   );
