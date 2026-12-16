@@ -1,12 +1,14 @@
+import type { CSSProperties } from "react";
 import { Link } from "react-router-dom";
 import type { Course } from "@/lib/courses/types";
 
 interface CourseCardProps {
   course: Course;
   index: number;
+  progress: number;
 }
 
-export default function CourseCard({ course, index }: CourseCardProps) {
+export default function CourseCard({ course, index, progress }: CourseCardProps) {
   const sample = course.items[0];
   return (
     <Link to={`/courses/${course.id}`} className="ba-card group min-h-42 flex-col items-start gap-2 mx-0!">
@@ -20,7 +22,19 @@ export default function CourseCard({ course, index }: CourseCardProps) {
       </div>
       <div className="flex w-full items-center justify-between gap-2">
         <span className="ba-subtle-code text-xs font-bold text-[#466397]">{sample ? `共 ${course.items.length} 字 · 例：${sample.char} ${sample.romaji}` : "视频课程"}</span>
-        <span className="ba-button ba-button--sm ba-button--accent ba-button--flat">开始学习</span>
+        {progress > 0 ? (
+          <div
+            className="ba-progress-ring ml-auto mr-6 shrink-0"
+            style={{ "--ba-progress": progress } as CSSProperties}
+            role="img"
+            aria-label={`${course.title}学习进度 ${progress}%`}
+            title={`${course.title}学习进度 ${progress}%`}
+          >
+            <span className="ba-progress-ring__label">{progress}%</span>
+          </div>
+        ) : (
+          <span className="ba-button ba-button--sm ba-button--accent ba-button--flat mr-6 shrink-0">开始学习</span>
+        )}
       </div>
     </Link>
   );

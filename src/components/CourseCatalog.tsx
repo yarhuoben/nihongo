@@ -4,18 +4,20 @@ import CourseCard from "@/components/CourseCard";
 
 interface CourseCatalogProps {
   courses: Course[];
+  progressById: ReadonlyMap<string, number>;
 }
 
-export default function CourseCatalog({ courses }: CourseCatalogProps) {
+export default function CourseCatalog({ courses, progressById }: CourseCatalogProps) {
   return (
     <div className="flex flex-col gap-10">
-      {courseCategories.map((category) => (
+      {courseCategories.map(category => (
         <CourseSection
           key={category.id}
           category={category.id}
           label={category.label}
           description={category.description}
-          courses={courses.filter((course) => course.category === category.id)}
+          courses={courses.filter(course => course.category === category.id)}
+          progressById={progressById}
         />
       ))}
     </div>
@@ -27,9 +29,10 @@ interface CourseSectionProps {
   label: string;
   description: string;
   courses: Course[];
+  progressById: ReadonlyMap<string, number>;
 }
 
-function CourseSection({ category, label, description, courses }: CourseSectionProps) {
+function CourseSection({ category, label, description, courses, progressById }: CourseSectionProps) {
   return (
     <section aria-labelledby={`category-${category}`} className="flex flex-col gap-4">
       <div className="flex flex-wrap items-end gap-3">
@@ -42,7 +45,12 @@ function CourseSection({ category, label, description, courses }: CourseSectionP
       {courses.length > 0 ? (
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {courses.map((course, index) => (
-            <CourseCard key={course.id} course={course} index={index} />
+            <CourseCard
+              key={course.id}
+              course={course}
+              index={index}
+              progress={progressById.get(course.id) ?? 0}
+            />
           ))}
         </div>
       ) : (

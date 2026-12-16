@@ -1,8 +1,23 @@
+import { useCallback, useMemo, useSyncExternalStore } from "react";
 import CourseCatalog from "@/components/CourseCatalog";
 import { getAllCourses } from "@/lib/courses/registry";
+import { createProgressStore } from "@/lib/progress/types";
 
 export default function HomePage() {
-  const courses = getAllCourses();
+  const courses = useMemo(() => getAllCourses(), []);
+  const progressStore = useMemo(() => createProgressStore(courses), [courses]);
+  const subscribe = useCallback((listener: () => void) => progressStore.subscribe(listener), [progressStore]);
+
+  const progressSnapshot = useSyncExternalStore(
+    subscribe,
+    () => courses.map(course => progressStore.getCourseProgress(course.id)).join("|"),
+    () => "",
+  );
+
+  const progressById = useMemo(() => {
+    const values = progressSnapshot ? progressSnapshot.split("|").map(Number) : [];
+    return new Map(courses.map((course, index) => [course.id, values[index] ?? 0]));
+  }, [courses, progressSnapshot]);
 
   return (
     <div className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-4 py-8 sm:px-8">
@@ -16,7 +31,7 @@ export default function HomePage() {
           <span className="ba-tag ba-subtle-code">鼠标 / 触屏</span>
         </div>
       </section>
-      <CourseCatalog courses={courses} />
+      <CourseCatalog courses={courses} progressById={progressById} />
     </div>
   );
 }
