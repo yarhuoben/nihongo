@@ -12,6 +12,6 @@ import { kanaRa } from "./kana-ra";
 import { kanaWa } from "./kana-wa";
 import { kanaDakuten } from "./kana-dakuten";
 import { kanaYouon } from "./kana-youon";
-
+import { songSpiral } from "./song-spiral";
 /** 新增课程：创建 courses/*.ts 配置后在此登记即可被目录与路由自动读取。 */
-export const courses: Course[] = [start, kanaA, kanaKa, kanaSa, kanaTa, kanaNa, kanaHa, kanaMa, kanaYa, kanaRa, kanaWa, kanaYouon, kanaDakuten];
+export const courses: Course[] = [start, kanaA, kanaKa, kanaSa, kanaTa, kanaNa, kanaHa, kanaMa, kanaYa, kanaRa, kanaWa, kanaYouon, kanaDakuten, songSpiral];

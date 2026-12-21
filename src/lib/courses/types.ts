@@ -1,6 +1,6 @@
-export type CourseCategory = "basic" | "kana" | "word" | "scene";
+export type CourseCategory = "basic" | "kana" | "word" | "scene" | "song";
 
-export type CourseKind = "tracing";
+export type CourseKind = "tracing" | "song";
 
 export interface CourseItem {
   id: string;
@@ -8,6 +8,50 @@ export interface CourseItem {
   romaji: string;
   type?: "hira" | "kata";
   hint?: string;
+}
+
+export interface SongWord {
+  text: string;
+  romaji?: string;
+  translation?: string;
+}
+
+export interface SongLyricSection {
+  start: number;
+  end: number;
+  words: SongWord[];
+}
+
+export interface SongLyricLine {
+  id: string;
+  start: number;
+  end: number;
+  sections: SongLyricSection[];
+  translation?: string;
+}
+
+export interface SongLyricSectionDraft {
+  start?: number;
+  end?: number;
+  words: SongWord[];
+}
+
+export interface SongLyricDraft {
+  id: string;
+  start?: number;
+  end?: number;
+  sections: SongLyricSectionDraft[];
+  translation?: string;
+}
+
+export type SongLyricInput = SongLyricLine | SongLyricDraft | string;
+
+export interface SongConfig {
+  audioSrc: string;
+  title?: string;
+  artist?: string;
+  cover?: string;
+  lyrics: SongLyricInput[];
 }
 
 export interface TracingConfig {
@@ -19,9 +63,7 @@ export interface TracingConfig {
   brushWidth?: number;
 }
 
-export type VideoConfig =
-  | { type: "iframe"; src: string; title?: string }
-  | { type: "video"; src: string; title?: string };
+export type VideoConfig = { type: "iframe"; src: string; title?: string } | { type: "video"; src: string; title?: string };
 
 export interface PracticeConfig {
   /** 是否参与五十音图的勾选练习 */
@@ -44,4 +86,16 @@ export interface Course {
   video?: VideoConfig;
   /** 练习配置 */
   practice?: PracticeConfig;
+  /** 歌曲课程配置；kind 为 song 时必填 */
+  song?: SongConfig;
+}
+
+export interface SongCourse extends Omit<Course, "kind" | "items" | "song"> {
+  kind: "song";
+  items: [];
+  song: SongConfig;
+}
+
+export function isSongCourse(course: Course): course is SongCourse {
+  return course.kind === "song" && Boolean(course.song);
 }

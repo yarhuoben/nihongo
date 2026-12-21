@@ -10,6 +10,11 @@ interface CourseCardProps {
 
 export default function CourseCard({ course, index, progress }: CourseCardProps) {
   const sample = course.items[0];
+  const summary = course.kind === "song" && course.song
+    ? `歌曲学习 · ${course.song.lyrics.length} 句歌词`
+    : sample
+      ? `共 ${course.items.length} 字 · 例：${sample.char} ${sample.romaji}`
+      : "视频课程";
   return (
     <Link to={`/courses/${course.id}`} className="ba-card group min-h-42 flex-col items-start gap-2 mx-0!">
       <div className="flex w-full items-start gap-3">
@@ -21,7 +26,7 @@ export default function CourseCard({ course, index, progress }: CourseCardProps)
         </div>
       </div>
       <div className="flex w-full items-center justify-between gap-2">
-        <span className="ba-subtle-code text-xs font-bold text-[#466397]">{sample ? `共 ${course.items.length} 字 · 例：${sample.char} ${sample.romaji}` : "视频课程"}</span>
+        <span className="ba-subtle-code text-xs font-bold text-[#466397]">{summary}</span>
         {progress > 0 ? (
           <div
             className="ba-progress-ring ml-auto mr-6 shrink-0"
