@@ -11,14 +11,7 @@ export default function CourseCatalog({ courses, progressById }: CourseCatalogPr
   return (
     <div className="flex flex-col gap-10">
       {courseCategories.map(category => (
-        <CourseSection
-          key={category.id}
-          category={category.id}
-          label={category.label}
-          description={category.description}
-          courses={courses.filter(course => course.category === category.id)}
-          progressById={progressById}
-        />
+        <CourseSection key={category.id} category={category.id} label={category.label} description={category.description} courses={courses.filter(course => course.category === category.id)} progressById={progressById} />
       ))}
     </div>
   );
@@ -45,16 +38,11 @@ function CourseSection({ category, label, description, courses, progressById }: 
       {courses.length > 0 ? (
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {courses.map((course, index) => (
-            <CourseCard
-              key={course.id}
-              course={course}
-              index={index}
-              progress={progressById.get(course.id) ?? 0}
-            />
+            <CourseCard key={course.id} course={course} index={index} progress={progressById.get(course.id) ?? 0} />
           ))}
         </div>
       ) : (
-        <p className="ba-content-empty">该分类课程正在设计中，下一批会加入可临摹的示例内容。</p>
+        <p className="ba-content-empty">该分类正在设计中...</p>
       )}
     </section>
   );

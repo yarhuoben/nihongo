@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
 import { Link } from "react-router-dom";
 import type { Course } from "@/lib/courses/types";
+import CourseHeader from "@/components/CourseHeader";
 import { createProgressStore } from "@/lib/progress/types";
 import KanaPicker from "@/components/KanaPicker";
 import CourseVideo from "@/components/CourseVideo";
@@ -113,18 +114,26 @@ export default function CourseWorkbench({ course }: { course: Course }) {
 
   return (
     <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-6 sm:px-8">
-      <section className="flex flex-wrap items-center gap-3">
-        <h1 className="ba-title-cn text-3xl text-[#2d4c72]">{course.title}</h1>
-        <span className="ba-tag">{course.badge}</span>
-        <p className="text-sm text-[#4c5866]">{course.description}</p>
-        {tracingEnabled && activeItem ? (
-          <div className="ml-auto flex items-center gap-2 text-sm font-bold text-[#2d4664]">
-            <span>课程进度</span>
-            <progress className="ba-progress w-24" value={progress} max={100} aria-label="课程进度" />
-            <span className="ba-subtle-code w-10 text-right">{progress}%</span>
-          </div>
-        ) : null}
-      </section>
+      <CourseHeader
+        badge={course.badge}
+        title={course.title}
+        description={course.description}
+        backTo="/"
+        backLabel="返回课程目录"
+        extra={
+          tracingEnabled && activeItem ? (
+            <div
+              className="ba-progress-ring"
+              style={{ "--ba-progress": progress } as CSSProperties}
+              role="img"
+              aria-label={`课程进度 ${progress}%`}
+              title={`课程进度 ${progress}%`}
+            >
+              <span className="ba-progress-ring__label">{progress}%</span>
+            </div>
+          ) : null
+        }
+      />
 
       {course.video ? <CourseVideo video={course.video} /> : null}
 

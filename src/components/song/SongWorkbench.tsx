@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
 import type { SongCourse, SongLyricLine, SongLyricSection } from "@/lib/courses/types";
 import { useSongAudio } from "@/hooks/useSongAudio";
 import { useToast } from "@/hooks/useToast";
 import BaToast from "@/components/BaToast";
+import CourseHeader from "@/components/CourseHeader";
 import SongPlayer from "@/components/song/SongPlayer";
 import LyricsViewer from "@/components/song/LyricsViewer";
 import { assetPath } from "@/lib/assetPath";
@@ -41,19 +41,13 @@ export default function SongWorkbench({ course }: { course: SongCourse }) {
 
   return (
     <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-8 sm:px-8">
-      <section className="flex flex-wrap items-center gap-3">
-        <span className="ba-tag self-start">SONG</span>
-        <div className="flex flex-col gap-1">
-          <h1 className="ba-title-cn text-3xl text-[#2d4c72]">{song.title ?? course.title}</h1>
-          <p className="text-sm text-[#4c5866]">
-            {song.artist ? `${song.artist} · ` : ""}
-            {course.description}
-          </p>
-        </div>
-        <Link to="/" className="ba-button ba-button--sm ba-button--flat ba-button--secondary ml-auto">
-          返回课程目录
-        </Link>
-      </section>
+      <CourseHeader
+        badge={course.badge}
+        title={song.title ?? course.title}
+        description={song.artist ? `${song.artist} · ${course.description}` : course.description}
+        backTo="/"
+        backLabel="返回课程目录"
+      />
 
       <section className="ba-panel flex flex-wrap items-center gap-4">
         <label className="ba-switch text-sm">

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
 import { useSearchParams } from "react-router-dom";
 import type { Course } from "@/lib/courses/types";
+import CourseHeader from "@/components/CourseHeader";
 import { buildQuestions, createSeededRandom } from "@/lib/test/generate-questions";
 import { warmupOcr } from "@/lib/test/ocr";
 import type { QuestionType } from "@/lib/test/types";
@@ -63,12 +63,13 @@ export default function TestRunner({ courses }: { courses: Course[] }) {
   if (quiz.poolSize === 0) {
     return (
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-8 sm:px-8">
-        <section className="ba-panel flex flex-col gap-3">
-          <span className="ba-tag self-start">PRACTICE</span>
-          <h1 className="ba-title-cn text-3xl text-[#2d4c72]">假名练习</h1>
-          <p className="text-sm text-[#4c5866]">未找到有效的题库。请从五十音图勾选课程后再开始练习。</p>
-          <Link to="/kana" className="ba-button ba-button--flat self-start">前往五十音图</Link>
-        </section>
+        <CourseHeader
+          badge="PRACTICE"
+          title="假名练习"
+          description="未找到有效的题库。请从五十音图勾选课程后再开始练习。"
+          backTo="/"
+          backLabel="返回课程目录"
+        />
       </div>
     );
   }
@@ -76,11 +77,13 @@ export default function TestRunner({ courses }: { courses: Course[] }) {
   if (quiz.questions.length === 0) {
     return (
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-8 sm:px-8">
-        <section className="ba-panel flex flex-col gap-3">
-          <span className="ba-tag self-start">PRACTICE</span>
-          <h1 className="ba-title-cn text-3xl text-[#2d4c72]">假名练习</h1>
-          <p className="text-sm text-[#4c5866]">题库已就绪，但当前没有可用的题目。请检查题型设置。</p>
-        </section>
+        <CourseHeader
+          badge="PRACTICE"
+          title="假名练习"
+          description="题库已就绪，但当前没有可用的题目。请检查题型设置。"
+          backTo="/"
+          backLabel="返回课程目录"
+        />
         <TypeFilter
           enabledTypes={selectedTypes}
           audioMode={selectedAudioMode}
@@ -94,14 +97,13 @@ export default function TestRunner({ courses }: { courses: Course[] }) {
 
   return (
     <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-8 sm:px-8">
-      <section className="flex flex-wrap items-end gap-3">
-        <div className="flex flex-col gap-2">
-          <span className="ba-tag self-start">PRACTICE</span>
-          <h1 className="ba-title-cn text-3xl text-[#2d4c72]">假名练习</h1>
-        </div>
-        <p className="text-sm text-[#4c5866]">题库 {quiz.poolSize} 项 · 本次 {quiz.questionCount} 题 · 来源：{quiz.courseTitles.join("、")}</p>
-        <Link to="/kana" className="ba-button ba-button--sm ba-button--flat ba-button--secondary ml-auto">返回五十音图</Link>
-      </section>
+      <CourseHeader
+        badge="PRACTICE"
+        title="假名练习"
+        description={`题库 ${quiz.poolSize} 项 · 本次 ${quiz.questionCount} 题 · 来源：${quiz.courseTitles.join("、")}`}
+        backTo="/"
+        backLabel="返回课程目录"
+      />
 
       <TypeFilter
         enabledTypes={selectedTypes}
