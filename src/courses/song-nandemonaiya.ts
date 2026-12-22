@@ -1712,7 +1712,7 @@ export const songNandemonaiya = defineSongCourse(
   {
     id: "song-nandemonaiya",
     title: "なんでもないや",
-    description: "《なんでもないや》：电影《你的名字。》片尾曲",
+    description: "电影《你的名字》片尾曲[机翻]",
     category: "song",
     badge: "歌曲 02",
   },
