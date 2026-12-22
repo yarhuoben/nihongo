@@ -91,6 +91,7 @@ function normalizeSections(
         ...word,
         romaji: word.romaji ?? "",
       })),
+      translation: section.translation,
     };
   });
 }

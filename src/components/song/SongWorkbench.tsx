@@ -45,59 +45,30 @@ export default function SongWorkbench({ course }: { course: SongCourse }) {
         <span className="ba-tag self-start">SONG</span>
         <div className="flex flex-col gap-1">
           <h1 className="ba-title-cn text-3xl text-[#2d4c72]">{song.title ?? course.title}</h1>
-          <p className="text-sm text-[#4c5866]">{song.artist ? `${song.artist} · ` : ""}{course.description}</p>
+          <p className="text-sm text-[#4c5866]">
+            {song.artist ? `${song.artist} · ` : ""}
+            {course.description}
+          </p>
         </div>
         <Link to="/" className="ba-button ba-button--sm ba-button--flat ba-button--secondary ml-auto">
           返回课程目录
         </Link>
       </section>
 
-      <SongPlayer
-        playing={audio.playing}
-        currentTime={audio.currentTime}
-        duration={audio.duration}
-        lines={lyrics}
-        activeLineIndex={activeLineIndex}
-        onToggle={audio.toggle}
-        onSeek={audio.seek}
-        onStepLine={handleStepLine}
-      />
+      <SongPlayer playing={audio.playing} currentTime={audio.currentTime} duration={audio.duration} lines={lyrics} activeLineIndex={activeLineIndex} onToggle={audio.toggle} onSeek={audio.seek} onStepLine={handleStepLine} />
 
       <section className="ba-panel flex flex-wrap items-center gap-4">
         <label className="ba-switch text-sm">
-          <input
-            type="checkbox"
-            role="switch"
-            checked={showRomaji}
-            onChange={event => setShowRomaji(event.target.checked)}
-            aria-label="显示罗马音"
-          />
+          <input type="checkbox" role="switch" checked={showRomaji} onChange={event => setShowRomaji(event.target.checked)} aria-label="显示罗马音" />
           罗马音
         </label>
         <label className="ba-switch text-sm">
-          <input
-            type="checkbox"
-            role="switch"
-            checked={showTranslation}
-            onChange={event => setShowTranslation(event.target.checked)}
-            aria-label="显示译文"
-          />
+          <input type="checkbox" role="switch" checked={showTranslation} onChange={event => setShowTranslation(event.target.checked)} aria-label="显示译文" />
           译文
         </label>
-        <p className="ba-help ml-auto">点击「整句」播放当前行，点击片段播放对应区间，播放时歌词会自动滚动并逐段高亮。</p>
       </section>
 
-      <LyricsViewer
-        lines={lyrics}
-        currentTime={audio.currentTime}
-        activeLineIndex={activeLineIndex}
-        showRomaji={showRomaji}
-        showTranslation={showTranslation}
-        follow={follow}
-        onFollowChange={setFollow}
-        onLineClick={handleLineClick}
-        onSectionClick={handleSectionClick}
-      />
+      <LyricsViewer lines={lyrics} currentTime={audio.currentTime} activeLineIndex={activeLineIndex} showRomaji={showRomaji} showTranslation={showTranslation} follow={follow} onFollowChange={setFollow} onLineClick={handleLineClick} onSectionClick={handleSectionClick} />
 
       {toast ? <BaToast message={toast.message} toastId={toast.id} /> : null}
     </div>

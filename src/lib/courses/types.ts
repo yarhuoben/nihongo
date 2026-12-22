@@ -20,6 +20,7 @@ export interface SongLyricSection {
   start: number;
   end: number;
   words: SongWord[];
+  translation?: string;
 }
 
 export interface SongLyricLine {
@@ -34,6 +35,7 @@ export interface SongLyricSectionDraft {
   start?: number;
   end?: number;
   words: SongWord[];
+  translation?: string;
 }
 
 export interface SongLyricDraft {
