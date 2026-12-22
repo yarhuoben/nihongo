@@ -1,0 +1,1725 @@
+import { defineSongCourse } from "./_song-helpers";
+import type { SongLyricDraft } from "@/lib/courses/types";
+
+const lyricDrafts: SongLyricDraft[] = [
+  {
+    id: "line-1",
+    start: 1.067,
+    end: 5.786,
+    sections: [
+      {
+        start: 1.067,
+        end: 3.041,
+        words: [
+          { text: "二人", romaji: "fu ta ri", translation: "两人" },
+          { text: "の", romaji: "no", translation: "的" },
+          { text: "間", romaji: "a i da", translation: "之间" },
+        ],
+        translation: "我们之间",
+      },
+      {
+        start: 3.041,
+        end: 4.744,
+        words: [
+          { text: "通", romaji: "to ri", translation: "经过" },
+          { text: "り過ぎた", romaji: "su gi ta", translation: "吹过" },
+        ],
+        translation: "吹过的",
+      },
+      {
+        start: 4.744,
+        end: 5.786,
+        words: [
+          { text: "風", romaji: "ka ze", translation: "风" },
+          { text: "は", romaji: "wa", translation: "主题助词" },
+        ],
+        translation: "风",
+      },
+    ],
+    translation: "从我们之间吹过的风",
+  },
+  {
+    id: "line-2",
+    start: 6.801,
+    end: 11.538,
+    sections: [
+      {
+        start: 6.801,
+        end: 7.888,
+        words: [{ text: "どこから", romaji: "do ko ka ra" }],
+        translation: "从哪里",
+      },
+      {
+        start: 7.888,
+        end: 9.411,
+        words: [{ text: "寂しさを", romaji: "sa bi shi sa wo" }],
+        translation: "寂寞",
+      },
+      {
+        start: 9.411,
+        end: 11.538,
+        words: [{ text: "運んできたの", romaji: "ha kon de ki ta no" }],
+        translation: "带来了",
+      },
+    ],
+    translation: "带来一丝寂寞",
+  },
+  {
+    id: "line-3",
+    start: 12.512,
+    end: 17.136,
+    sections: [
+      {
+        start: 12.512,
+        end: 14.424,
+        words: [
+          { text: "泣いたり", romaji: "na i ta ri", translation: "哭过" },
+          { text: "した", romaji: "shi ta", translation: "曾" },
+        ],
+        translation: "哭过之后",
+      },
+      {
+        start: 14.424,
+        end: 16.112,
+        words: [{ text: "そのあとの", romaji: "so no a to" }],
+        translation: "之后",
+      },
+      {
+        start: 16.112,
+        end: 17.136,
+        words: [{ text: "空は", romaji: "so ra wa" }],
+        translation: "天空",
+      },
+    ],
+    translation: "哭过之后仰望的天空",
+  },
+  {
+    id: "line-4",
+    start: 18.305,
+    end: 22.9,
+    sections: [
+      {
+        start: 18.305,
+        end: 18.985,
+        words: [{ text: "やけに", romaji: "ya ke ni" }],
+        translation: "格外",
+      },
+      {
+        start: 18.985,
+        end: 20.67,
+        words: [{ text: "透き通って", romaji: "su ki to o tte" }],
+        translation: "澄澈",
+      },
+      {
+        start: 20.67,
+        end: 22.9,
+        words: [
+          { text: "いたり", romaji: "i ta ri", translation: "有时" },
+          { text: "したんだ", romaji: "shi tan da", translation: "是这样的" },
+        ],
+        translation: "显得",
+      },
+    ],
+    translation: "十分的澄澈",
+  },
+  {
+    id: "line-5",
+    start: 35.38,
+    end: 40.108,
+    sections: [
+      {
+        start: 35.38,
+        end: 36.388,
+        words: [{ text: "いつもは", romaji: "i tsu mo wa" }],
+        translation: "平日里",
+      },
+      {
+        start: 36.388,
+        end: 37.998,
+        words: [{ text: "尖ってた", romaji: "to ga tte ta" }],
+        translation: "刺耳的",
+      },
+      {
+        start: 37.998,
+        end: 38.565,
+        words: [{ text: "父の", romaji: "chi chi no" }],
+        translation: "父亲的",
+      },
+      {
+        start: 38.565,
+        end: 40.108,
+        words: [{ text: "言葉が", romaji: "ko to ba ga" }],
+        translation: "训话",
+      },
+    ],
+    translation: "平日里刺耳的父亲的训话",
+  },
+  {
+    id: "line-6",
+    start: 41.062,
+    end: 45.714,
+    sections: [
+      {
+        start: 41.062,
+        end: 41.74,
+        words: [{ text: "今日は", romaji: "kyou wa" }],
+        translation: "今天",
+      },
+      {
+        start: 41.74,
+        end: 43.739,
+        words: [{ text: "暖かく", romaji: "a ta ta ka ku" }],
+        translation: "温暖地",
+      },
+      {
+        start: 43.739,
+        end: 45.714,
+        words: [{ text: "感じました", romaji: "kan ji ma shi ta" }],
+        translation: "感到",
+      },
+    ],
+    translation: "今天也令人稍感温暖",
+  },
+  {
+    id: "line-7",
+    start: 46.703,
+    end: 51.42,
+    sections: [
+      {
+        start: 46.703,
+        end: 47.784,
+        words: [{ text: "優しさも", romaji: "ya sa shi sa mo" }],
+        translation: "温柔也好",
+      },
+      {
+        start: 47.784,
+        end: 48.815,
+        words: [{ text: "笑顔も", romaji: "e ga o mo" }],
+        translation: "微笑也好",
+      },
+      {
+        start: 48.815,
+        end: 51.42,
+        words: [{ text: "夢の語り方も", romaji: "yume no ka ta ri ka ta mo" }],
+        translation: "连诉说梦想的方式",
+      },
+    ],
+    translation: "温柔也好 微笑也好 连诉说梦想的方式",
+  },
+  {
+    id: "line-8",
+    start: 52.427,
+    end: 57.063,
+    sections: [
+      {
+        start: 52.427,
+        end: 53.748,
+        words: [{ text: "知らなくて", romaji: "shi ra na ku te" }],
+        translation: "陌生的一切",
+      },
+      {
+        start: 53.748,
+        end: 54.468,
+        words: [{ text: "全部", romaji: "zen bu" }],
+        translation: "全部",
+      },
+      {
+        start: 54.468,
+        end: 55.683,
+        words: [{ text: "君を", romaji: "kimi wo" }],
+        translation: "你",
+      },
+      {
+        start: 55.683,
+        end: 57.063,
+        words: [{ text: "真似たよ", romaji: "ma ne ta yo" }],
+        translation: "模仿着",
+      },
+    ],
+    translation: "陌生的一切 全是模仿着你的影子",
+  },
+  {
+    id: "line-9",
+    start: 57.803,
+    end: 59.978,
+    sections: [
+      {
+        start: 57.803,
+        end: 59.978,
+        words: [
+          { text: "もう", romaji: "mou", translation: "再" },
+          { text: "少し", romaji: "su ko shi", translation: "一点" },
+          { text: "だけ", romaji: "da ke", translation: "只" },
+          { text: "で", romaji: "de", translation: "就" },
+          { text: "いい", romaji: "ii", translation: "好" },
+        ],
+        translation: "再一会儿就好",
+      },
+    ],
+    translation: "再一会儿就好",
+  },
+  {
+    id: "line-10",
+    start: 60.379,
+    end: 62.768,
+    sections: [
+      {
+        start: 60.379,
+        end: 62.768,
+        words: [
+          { text: "あと", romaji: "a to", translation: "再" },
+          { text: "少し", romaji: "su ko shi", translation: "一点" },
+          { text: "だけ", romaji: "da ke", translation: "只" },
+          { text: "で", romaji: "de", translation: "就" },
+          { text: "いい", romaji: "ii", translation: "好" },
+        ],
+        translation: "再过一会儿就好",
+      },
+    ],
+    translation: "再过一会儿就好",
+  },
+  {
+    id: "line-11",
+    start: 63.489,
+    end: 67.353,
+    sections: [
+      {
+        start: 63.489,
+        end: 66.415,
+        words: [{ text: "もう少しだけでいい", romaji: "mou su ko shi da ke de ii" }],
+        translation: "再一会儿就好",
+      },
+      {
+        start: 66.415,
+        end: 67.353,
+        words: [{ text: "から", romaji: "ka ra" }],
+        translation: "因为",
+      },
+    ],
+    translation: "再一会儿就好",
+  },
+  {
+    id: "line-12",
+    start: 69.216,
+    end: 71.399,
+    sections: [
+      {
+        start: 69.216,
+        end: 71.399,
+        words: [{ text: "もう少しだけでいい", romaji: "mou su ko shi da ke de ii" }],
+        translation: "再一会儿就好",
+      },
+    ],
+    translation: "再一会儿就好",
+  },
+  {
+    id: "line-13",
+    start: 71.714,
+    end: 74.304,
+    sections: [
+      {
+        start: 71.714,
+        end: 74.304,
+        words: [{ text: "あと少しだけでいい", romaji: "a to su ko shi da ke de ii" }],
+        translation: "再过一会儿就好",
+      },
+    ],
+    translation: "再过一会儿就好",
+  },
+  {
+    id: "line-14",
+    start: 74.831,
+    end: 76.367,
+    sections: [
+      {
+        start: 74.831,
+        end: 76.367,
+        words: [{ text: "もう少しだけ", romaji: "mou su ko shi da ke" }],
+        translation: "我们再",
+      },
+    ],
+    translation: "我们再",
+  },
+  {
+    id: "line-15",
+    start: 76.367,
+    end: 78.497,
+    sections: [
+      {
+        start: 76.367,
+        end: 77.294,
+        words: [{ text: "くっついて", romaji: "kuttsu i te" }],
+        translation: "紧紧",
+      },
+      {
+        start: 77.294,
+        end: 78.497,
+        words: [{ text: "いようか", romaji: "i you ka" }],
+        translation: "依偎一会吧",
+      },
+    ],
+    translation: "紧紧依偎一会吧",
+  },
+  {
+    id: "line-16",
+    start: 83.891,
+    end: 86.008,
+    sections: [
+      {
+        start: 83.891,
+        end: 84.595,
+        words: [{ text: "僕ら", romaji: "bo ku ra" }],
+        translation: "我们",
+      },
+      {
+        start: 84.595,
+        end: 85.25,
+        words: [{ text: "タイム", romaji: "ta i mu" }],
+        translation: "时间",
+      },
+      {
+        start: 85.25,
+        end: 86.008,
+        words: [{ text: "フライヤー", romaji: "fu ra i yaa" }],
+        translation: "旅行者",
+      },
+    ],
+    translation: "我们是时间的旅行者",
+  },
+  {
+    id: "line-17",
+    start: 86.008,
+    end: 88.863,
+    sections: [
+      {
+        start: 86.008,
+        end: 87.029,
+        words: [{ text: "時を", romaji: "toki wo" }],
+        translation: "时间",
+      },
+      {
+        start: 87.029,
+        end: 88.146,
+        words: [{ text: "駆け上がる", romaji: "ka ke a ga ru" }],
+        translation: "攀登着",
+      },
+      {
+        start: 88.146,
+        end: 88.863,
+        words: [{ text: "クライマー", romaji: "ku ra i maa" }],
+        translation: "阶梯",
+      },
+    ],
+    translation: "攀登着时间的阶梯",
+  },
+  {
+    id: "line-18",
+    start: 88.863,
+    end: 91.007,
+    sections: [
+      {
+        start: 88.863,
+        end: 89.911,
+        words: [{ text: "時の", romaji: "toki no" }],
+        translation: "时间里",
+      },
+      {
+        start: 89.911,
+        end: 91.007,
+        words: [{ text: "かくれんぼ", romaji: "ka ku ren bo" }],
+        translation: "捉迷藏",
+      },
+    ],
+    translation: "我不想再在时间里捉迷藏",
+  },
+  {
+    id: "line-19",
+    start: 91.007,
+    end: 95.273,
+    sections: [
+      {
+        start: 91.007,
+        end: 93.657,
+        words: [{ text: "はぐれっこ", romaji: "ha gu rekko" }],
+        translation: "走散",
+      },
+      {
+        start: 93.657,
+        end: 94.209,
+        words: [
+          { text: "は", romaji: "wa", translation: "主题助词" },
+          { text: "もう", romaji: "mou", translation: "已经" },
+        ],
+        translation: "已经",
+      },
+      {
+        start: 94.209,
+        end: 95.273,
+        words: [{ text: "いやなんだ", romaji: "i ya nan da" }],
+        translation: "不想",
+      },
+    ],
+    translation: "和你走散",
+  },
+  {
+    id: "line-20",
+    start: 95.6,
+    end: 97.456,
+    sections: [
+      {
+        start: 95.6,
+        end: 96.676,
+        words: [{ text: "嬉しくて", romaji: "u re shi ku te" }],
+        translation: "开心",
+      },
+      {
+        start: 96.676,
+        end: 97.01,
+        words: [{ text: "泣く", romaji: "na ku" }],
+        translation: "哭泣",
+      },
+      {
+        start: 97.01,
+        end: 97.456,
+        words: [{ text: "のは", romaji: "no wa" }],
+        translation: "是",
+      },
+    ],
+    translation: "你开心的泪水",
+  },
+  {
+    id: "line-21",
+    start: 97.456,
+    end: 99.647,
+    sections: [
+      {
+        start: 97.456,
+        end: 98.501,
+        words: [{ text: "悲しくて", romaji: "ka na shi ku te" }],
+        translation: "悲伤",
+      },
+      {
+        start: 98.501,
+        end: 99.078,
+        words: [{ text: "笑う", romaji: "wa rau" }],
+        translation: "笑容",
+      },
+      {
+        start: 99.078,
+        end: 99.647,
+        words: [{ text: "のは", romaji: "no wa" }],
+        translation: "是",
+      },
+    ],
+    translation: "你悲伤的笑容",
+  },
+  {
+    id: "line-22",
+    start: 99.95,
+    end: 104.13,
+    sections: [
+      {
+        start: 99.95,
+        end: 102.003,
+        words: [{ text: "君の心が", romaji: "kimi no ko ko ro ga" }],
+        translation: "你的心",
+      },
+      {
+        start: 102.003,
+        end: 102.483,
+        words: [{ text: "君を", romaji: "kimi wo" }],
+        translation: "自己",
+      },
+      {
+        start: 102.483,
+        end: 103.297,
+        words: [{ text: "追い越した", romaji: "o i ko shi ta" }],
+        translation: "超越",
+      },
+      {
+        start: 103.297,
+        end: 104.13,
+        words: [{ text: "んだよ", romaji: "n da yo" }],
+        translation: "啊",
+      },
+    ],
+    translation: "都是因为你的心已经超越了自己啊",
+  },
+  {
+    id: "line-23",
+    start: 126.84,
+    end: 128.774,
+    sections: [
+      {
+        start: 126.84,
+        end: 127.878,
+        words: [{ text: "星にまで", romaji: "hoshi ni made" }],
+        translation: "连向流星",
+      },
+      {
+        start: 127.878,
+        end: 128.774,
+        words: [{ text: "願って", romaji: "ne gat te" }],
+        translation: "许愿",
+      },
+    ],
+    translation: "连向流星许愿",
+  },
+  {
+    id: "line-24",
+    start: 128.774,
+    end: 131.35,
+    sections: [
+      {
+        start: 128.774,
+        end: 130.328,
+        words: [{ text: "手にいれた", romaji: "te ni i re ta" }],
+        translation: "得到",
+      },
+      {
+        start: 130.328,
+        end: 131.35,
+        words: [{ text: "オモチャも", romaji: "o mo cha mo" }],
+        translation: "玩具",
+      },
+    ],
+    translation: "而得到的玩具",
+  },
+  {
+    id: "line-25",
+    start: 132.463,
+    end: 137.062,
+    sections: [
+      {
+        start: 132.463,
+        end: 134.973,
+        words: [{ text: "部屋の隅っこに", romaji: "heya no su mikko ni" }],
+        translation: "房间的一隅",
+      },
+      {
+        start: 134.973,
+        end: 135.302,
+        words: [{ text: "今", romaji: "ima" }],
+        translation: "如今",
+      },
+      {
+        start: 135.302,
+        end: 137.062,
+        words: [{ text: "転がってる", romaji: "ko ro ga tte ru" }],
+        translation: "倒着",
+      },
+    ],
+    translation: "如今也倒在屋子的一隅",
+  },
+  {
+    id: "line-26",
+    start: 138.11,
+    end: 140.189,
+    sections: [
+      {
+        start: 138.11,
+        end: 139.248,
+        words: [{ text: "叶えたい", romaji: "ka na e ta i" }],
+        translation: "想要实现",
+      },
+      {
+        start: 139.248,
+        end: 140.189,
+        words: [{ text: "夢も", romaji: "yume mo" }],
+        translation: "梦想",
+      },
+    ],
+    translation: "想要实现的梦",
+  },
+  {
+    id: "line-27",
+    start: 140.189,
+    end: 142.742,
+    sections: [
+      {
+        start: 140.189,
+        end: 140.981,
+        words: [{ text: "今日で", romaji: "kyou de" }],
+        translation: "到今天",
+      },
+      {
+        start: 140.981,
+        end: 141.818,
+        words: [{ text: "１００個", romaji: "100 ko" }],
+        translation: "100个",
+      },
+      {
+        start: 141.818,
+        end: 142.357,
+        words: [{ text: "できた", romaji: "de ki ta" }],
+        translation: "有了",
+      },
+      {
+        start: 142.357,
+        end: 142.742,
+        words: [{ text: "よ", romaji: "yo" }],
+        translation: "了",
+      },
+    ],
+    translation: "到今天为止已经满100个了",
+  },
+  {
+    id: "line-28",
+    start: 143.856,
+    end: 146.695,
+    sections: [
+      {
+        start: 143.856,
+        end: 144.974,
+        words: [{ text: "たった", romaji: "tat ta" }],
+        translation: "仅仅",
+      },
+      {
+        start: 144.974,
+        end: 145.75,
+        words: [{ text: "一つ", romaji: "hi to tsu" }],
+        translation: "一个",
+      },
+      {
+        start: 145.75,
+        end: 145.872,
+        words: [{ text: "と", romaji: "to" }],
+        translation: "和",
+      },
+      {
+        start: 145.872,
+        end: 146.695,
+        words: [{ text: "いつか", romaji: "i tsu ka" }],
+        translation: "总有一天",
+      },
+    ],
+    translation: "以后用来",
+  },
+  {
+    id: "line-29",
+    start: 146.695,
+    end: 149.05,
+    sections: [
+      {
+        start: 146.695,
+        end: 148.086,
+        words: [{ text: "交換こ", romaji: "kou kan ko" }],
+        translation: "交换",
+      },
+      {
+        start: 148.086,
+        end: 149.05,
+        words: [{ text: "しよう", romaji: "shi you" }],
+        translation: "吧",
+      },
+    ],
+    translation: "和唯一的一个交换吧",
+  },
+  {
+    id: "line-30",
+    start: 155.45,
+    end: 159.898,
+    sections: [
+      {
+        start: 155.45,
+        end: 156.377,
+        words: [{ text: "いつもは", romaji: "i tsu mo wa" }],
+        translation: "平时",
+      },
+      {
+        start: 156.377,
+        end: 157.834,
+        words: [{ text: "喋らない", romaji: "sha be ra na i" }],
+        translation: "没搭过话",
+      },
+      {
+        start: 157.834,
+        end: 158.842,
+        words: [{ text: "あの子に", romaji: "ano ko ni" }],
+        translation: "那个孩子",
+      },
+      {
+        start: 158.842,
+        end: 159.898,
+        words: [{ text: "今日は", romaji: "kyou wa" }],
+        translation: "今天",
+      },
+    ],
+    translation: "一直没搭过话的孩子今天",
+  },
+  {
+    id: "line-31",
+    start: 160.996,
+    end: 165.638,
+    sections: [
+      {
+        start: 160.996,
+        end: 162.081,
+        words: [{ text: "放課後", romaji: "hou kou go" }],
+        translation: "放学后",
+      },
+      {
+        start: 162.081,
+        end: 163.48,
+        words: [{ text: "「また明日」", romaji: "mata ashita" }],
+        translation: "明天见",
+      },
+      {
+        start: 163.48,
+        end: 163.736,
+        words: [{ text: "と", romaji: "to" }],
+        translation: "说",
+      },
+      {
+        start: 163.736,
+        end: 164.438,
+        words: [{ text: "声を", romaji: "koe wo" }],
+        translation: "声音",
+      },
+      {
+        start: 164.438,
+        end: 165.638,
+        words: [{ text: "かけた", romaji: "ka ke ta" }],
+        translation: "搭话",
+      },
+    ],
+    translation: "放学后也对她说了明天见",
+  },
+  {
+    id: "line-32",
+    start: 166.728,
+    end: 171.295,
+    sections: [
+      {
+        start: 166.728,
+        end: 167.454,
+        words: [{ text: "慣れない", romaji: "na re na i" }],
+        translation: "不习惯",
+      },
+      {
+        start: 167.454,
+        end: 168.742,
+        words: [{ text: "ことも", romaji: "koto mo" }],
+        translation: "事情",
+      },
+      {
+        start: 168.742,
+        end: 169.798,
+        words: [{ text: "たまに", romaji: "ta ma ni" }],
+        translation: "偶尔",
+      },
+      {
+        start: 169.798,
+        end: 171.295,
+        words: [{ text: "ならいいね", romaji: "nara ii ne" }],
+        translation: "也不错",
+      },
+    ],
+    translation: "偶尔做做不习惯的事情也不错",
+  },
+  {
+    id: "line-33",
+    start: 172.391,
+    end: 177.094,
+    sections: [
+      {
+        start: 172.391,
+        end: 173.662,
+        words: [{ text: "特に", romaji: "toku ni" }],
+        translation: "特别",
+      },
+      {
+        start: 173.662,
+        end: 174.935,
+        words: [{ text: "あなたが", romaji: "anata ga" }],
+        translation: "有你",
+      },
+      {
+        start: 174.935,
+        end: 176.078,
+        words: [{ text: "隣に", romaji: "tonari ni" }],
+        translation: "在身边",
+      },
+      {
+        start: 176.078,
+        end: 177.094,
+        words: [{ text: "いたら", romaji: "i ta ra" }],
+        translation: "如果",
+      },
+    ],
+    translation: "特别是有你在身边",
+  },
+  {
+    id: "line-34",
+    start: 178.038,
+    end: 180.132,
+    sections: [
+      {
+        start: 178.038,
+        end: 180.132,
+        words: [
+          { text: "もう", romaji: "mou", translation: "再" },
+          { text: "少し", romaji: "su ko shi", translation: "一点" },
+          { text: "だけ", romaji: "da ke", translation: "只" },
+          { text: "で", romaji: "de", translation: "就" },
+          { text: "いい", romaji: "ii", translation: "好" },
+        ],
+        translation: "再一会儿就好",
+      },
+    ],
+    translation: "再一会儿就好",
+  },
+  {
+    id: "line-35",
+    start: 180.421,
+    end: 182.983,
+    sections: [
+      {
+        start: 180.421,
+        end: 182.983,
+        words: [
+          { text: "あと", romaji: "a to", translation: "再" },
+          { text: "少し", romaji: "su ko shi", translation: "一点" },
+          { text: "だけ", romaji: "da ke", translation: "只" },
+          { text: "で", romaji: "de", translation: "就" },
+          { text: "いい", romaji: "ii", translation: "好" },
+        ],
+        translation: "再过一会儿就好",
+      },
+    ],
+    translation: "再过一会儿就好",
+  },
+  {
+    id: "line-36",
+    start: 183.488,
+    end: 187.299,
+    sections: [
+      {
+        start: 183.488,
+        end: 186.305,
+        words: [{ text: "もう少しだけでいい", romaji: "mou su ko shi da ke de ii" }],
+        translation: "再一会儿就好",
+      },
+      {
+        start: 186.305,
+        end: 187.299,
+        words: [{ text: "から", romaji: "ka ra" }],
+        translation: "因为",
+      },
+    ],
+    translation: "再一会儿就好",
+  },
+  {
+    id: "line-37",
+    start: 189.186,
+    end: 191.492,
+    sections: [
+      {
+        start: 189.186,
+        end: 191.492,
+        words: [{ text: "もう少しだけでいい", romaji: "mou su ko shi da ke de ii" }],
+        translation: "再一会儿就好",
+      },
+    ],
+    translation: "再一会儿就好",
+  },
+  {
+    id: "line-38",
+    start: 191.757,
+    end: 194.39,
+    sections: [
+      {
+        start: 191.757,
+        end: 194.39,
+        words: [{ text: "あと少しだけでいい", romaji: "a to su ko shi da ke de ii" }],
+        translation: "再过一会儿就好",
+      },
+    ],
+    translation: "再过一会儿就好",
+  },
+  {
+    id: "line-39",
+    start: 195.013,
+    end: 198.557,
+    sections: [
+      {
+        start: 195.013,
+        end: 196.438,
+        words: [{ text: "もう少しだけ", romaji: "mou su ko shi da ke" }],
+        translation: "我们再",
+      },
+      {
+        start: 196.438,
+        end: 197.282,
+        words: [{ text: "くっついて", romaji: "kuttsu i te" }],
+        translation: "紧紧",
+      },
+      {
+        start: 197.282,
+        end: 198.557,
+        words: [{ text: "いようよ", romaji: "i you yo" }],
+        translation: "依偎吧",
+      },
+    ],
+    translation: "我们再紧紧依偎一会吧",
+  },
+  {
+    id: "line-40",
+    start: 203.855,
+    end: 206.009,
+    sections: [
+      {
+        start: 203.855,
+        end: 204.598,
+        words: [{ text: "僕ら", romaji: "bo ku ra" }],
+        translation: "我们",
+      },
+      {
+        start: 204.598,
+        end: 205.214,
+        words: [{ text: "タイム", romaji: "ta i mu" }],
+        translation: "时间",
+      },
+      {
+        start: 205.214,
+        end: 206.009,
+        words: [{ text: "フライヤー", romaji: "fu ra i yaa" }],
+        translation: "旅行者",
+      },
+    ],
+    translation: "我们是时间的旅行者",
+  },
+  {
+    id: "line-41",
+    start: 206.009,
+    end: 208.842,
+    sections: [
+      {
+        start: 206.009,
+        end: 207.04,
+        words: [{ text: "君を", romaji: "kimi wo" }],
+        translation: "你",
+      },
+      {
+        start: 207.04,
+        end: 208.306,
+        words: [{ text: "知っていた", romaji: "shitte i ta" }],
+        translation: "认识",
+      },
+      {
+        start: 208.306,
+        end: 208.842,
+        words: [{ text: "んだ", romaji: "n da" }],
+        translation: "了",
+      },
+    ],
+    translation: "我早就认识了你",
+  },
+  {
+    id: "line-42",
+    start: 208.842,
+    end: 211.801,
+    sections: [
+      {
+        start: 208.842,
+        end: 209.945,
+        words: [{ text: "僕が", romaji: "boku ga" }],
+        translation: "我",
+      },
+      {
+        start: 209.945,
+        end: 210.823,
+        words: [{ text: "僕の", romaji: "boku no" }],
+        translation: "我的",
+      },
+      {
+        start: 210.823,
+        end: 211.801,
+        words: [{ text: "名前を", romaji: "na mae wo" }],
+        translation: "名字",
+      },
+    ],
+    translation: "在比我记住",
+  },
+  {
+    id: "line-43",
+    start: 212.063,
+    end: 218.304,
+    sections: [
+      {
+        start: 212.063,
+        end: 213.302,
+        words: [{ text: "覚える", romaji: "o bo e ru" }],
+        translation: "记住",
+      },
+      {
+        start: 213.302,
+        end: 214.126,
+        words: [{ text: "より", romaji: "yo ri" }],
+        translation: "比",
+      },
+      {
+        start: 214.126,
+        end: 215.063,
+        words: [{ text: "ずっと", romaji: "zutto" }],
+        translation: "更早",
+      },
+      {
+        start: 215.063,
+        end: 218.304,
+        words: [{ text: "前に", romaji: "mae ni" }],
+        translation: "之前",
+      },
+    ],
+    translation: "我的名字的更早之前",
+  },
+  {
+    id: "line-44",
+    start: 221.704,
+    end: 224.215,
+    sections: [
+      {
+        start: 221.704,
+        end: 223.119,
+        words: [{ text: "君のいない", romaji: "kimi no i na i" }],
+        translation: "没有你",
+      },
+      {
+        start: 223.119,
+        end: 224.215,
+        words: [{ text: "世界にも", romaji: "sekai ni mo" }],
+        translation: "的世界",
+      },
+    ],
+    translation: "即使是没有你的世界",
+  },
+  {
+    id: "line-45",
+    start: 224.534,
+    end: 227.026,
+    sections: [
+      {
+        start: 224.534,
+        end: 225.359,
+        words: [{ text: "何かの", romaji: "na ni ka no" }],
+        translation: "某种",
+      },
+      {
+        start: 225.359,
+        end: 225.93,
+        words: [{ text: "意味は", romaji: "i mi wa" }],
+        translation: "意义",
+      },
+      {
+        start: 225.93,
+        end: 226.366,
+        words: [{ text: "きっと", romaji: "kitto" }],
+        translation: "一定",
+      },
+      {
+        start: 226.366,
+        end: 227.026,
+        words: [{ text: "あって", romaji: "at te" }],
+        translation: "存在",
+      },
+    ],
+    translation: "也一定存在某种意义",
+  },
+  {
+    id: "line-46",
+    start: 227.026,
+    end: 229.998,
+    sections: [
+      {
+        start: 227.026,
+        end: 227.416,
+        words: [{ text: "でも", romaji: "demo" }],
+        translation: "但是",
+      },
+      {
+        start: 227.416,
+        end: 228.852,
+        words: [{ text: "君のいない", romaji: "kimi no i na i" }],
+        translation: "没有你",
+      },
+      {
+        start: 228.852,
+        end: 229.998,
+        words: [{ text: "世界など", romaji: "sekai na do" }],
+        translation: "的世界",
+      },
+    ],
+    translation: "但是没有你的世界",
+  },
+  {
+    id: "line-47",
+    start: 230.165,
+    end: 233.046,
+    sections: [
+      {
+        start: 230.165,
+        end: 231.445,
+        words: [{ text: "夏休みのない", romaji: "natsu ya su mi no na i" }],
+        translation: "没有暑假",
+      },
+      {
+        start: 231.445,
+        end: 232.429,
+        words: [{ text: "八月の", romaji: "hachi gatsu no" }],
+        translation: "八月",
+      },
+      {
+        start: 232.429,
+        end: 233.046,
+        words: [{ text: "よう", romaji: "you" }],
+        translation: "像",
+      },
+    ],
+    translation: "就像没有暑假的八月",
+  },
+  {
+    id: "line-48",
+    start: 233.204,
+    end: 235.666,
+    sections: [
+      {
+        start: 233.204,
+        end: 234.536,
+        words: [{ text: "君のいない", romaji: "kimi no i na i" }],
+        translation: "没有你",
+      },
+      {
+        start: 234.536,
+        end: 235.666,
+        words: [{ text: "世界など", romaji: "sekai ni mo" }],
+        translation: "的世界",
+      },
+    ],
+    translation: "没有你的世界",
+  },
+  {
+    id: "line-49",
+    start: 235.944,
+    end: 238.857,
+    sections: [
+      {
+        start: 235.944,
+        end: 237.113,
+        words: [{ text: "笑うことない", romaji: "wa rau koto na i" }],
+        translation: "没有笑容",
+      },
+      {
+        start: 237.113,
+        end: 238.154,
+        words: [{ text: "サンタの", romaji: "san ta no" }],
+        translation: "圣诞老人",
+      },
+      {
+        start: 238.154,
+        end: 238.857,
+        words: [{ text: "よう", romaji: "you" }],
+        translation: "像",
+      },
+    ],
+    translation: "就像没有笑容的圣诞老人",
+  },
+  {
+    id: "line-50",
+    start: 238.857,
+    end: 247.916,
+    sections: [
+      {
+        start: 238.857,
+        end: 240.218,
+        words: [{ text: "君のいない", romaji: "kimi no i na i" }],
+        translation: "没有你",
+      },
+      {
+        start: 240.218,
+        end: 247.916,
+        words: [{ text: "世界など", romaji: "sekai ni mo" }],
+        translation: "的世界",
+      },
+    ],
+    translation: "没有你的世界",
+  },
+  {
+    id: "line-51",
+    start: 272.419,
+    end: 274.598,
+    sections: [
+      {
+        start: 272.419,
+        end: 273.157,
+        words: [{ text: "僕ら", romaji: "bo ku ra" }],
+        translation: "我们",
+      },
+      {
+        start: 273.157,
+        end: 273.756,
+        words: [{ text: "タイム", romaji: "ta i mu" }],
+        translation: "时间",
+      },
+      {
+        start: 273.756,
+        end: 274.598,
+        words: [{ text: "フライヤー", romaji: "fu ra i yaa" }],
+        translation: "旅行者",
+      },
+    ],
+    translation: "我们是时间的旅行者",
+  },
+  {
+    id: "line-52",
+    start: 274.598,
+    end: 277.471,
+    sections: [
+      {
+        start: 274.598,
+        end: 275.622,
+        words: [{ text: "時を", romaji: "toki wo" }],
+        translation: "时间",
+      },
+      {
+        start: 275.622,
+        end: 276.751,
+        words: [{ text: "駆け上がる", romaji: "ka ke a ga ru" }],
+        translation: "攀登着",
+      },
+      {
+        start: 276.751,
+        end: 277.471,
+        words: [{ text: "クライマー", romaji: "ku ra i maa" }],
+        translation: "阶梯",
+      },
+    ],
+    translation: "攀登着时间的阶梯",
+  },
+  {
+    id: "line-53",
+    start: 277.471,
+    end: 279.608,
+    sections: [
+      {
+        start: 277.471,
+        end: 278.483,
+        words: [{ text: "時の", romaji: "toki no" }],
+        translation: "时间里",
+      },
+      {
+        start: 278.483,
+        end: 279.608,
+        words: [{ text: "かくれんぼ", romaji: "ka ku ren bo" }],
+        translation: "捉迷藏",
+      },
+    ],
+    translation: "我不想再在时间里捉迷藏",
+  },
+  {
+    id: "line-54",
+    start: 279.608,
+    end: 283.924,
+    sections: [
+      {
+        start: 279.608,
+        end: 282.051,
+        words: [{ text: "はぐれっこ", romaji: "ha gu rekko" }],
+        translation: "走散",
+      },
+      {
+        start: 282.051,
+        end: 282.783,
+        words: [
+          { text: "は", romaji: "wa", translation: "主题助词" },
+          { text: "もう", romaji: "mou", translation: "已经" },
+        ],
+        translation: "已经",
+      },
+      {
+        start: 282.783,
+        end: 283.924,
+        words: [{ text: "いやなんだ", romaji: "i ya nan da" }],
+        translation: "不想",
+      },
+    ],
+    translation: "和你走散",
+  },
+  {
+    id: "line-55",
+    start: 284.227,
+    end: 286.061,
+    sections: [
+      {
+        start: 284.227,
+        end: 286.061,
+        words: [
+          { text: "なんでも", romaji: "nan de mo", translation: "什么也" },
+          { text: "ない", romaji: "na i", translation: "没有" },
+          { text: "や", romaji: "ya", translation: "语气词" },
+        ],
+        translation: "没什么大不了的",
+      },
+    ],
+    translation: "没什么大不了的",
+  },
+  {
+    id: "line-56",
+    start: 286.061,
+    end: 288.228,
+    sections: [
+      {
+        start: 286.061,
+        end: 286.867,
+        words: [{ text: "やっぱり", romaji: "yap pa ri" }],
+        translation: "果然",
+      },
+      {
+        start: 286.867,
+        end: 288.228,
+        words: [{ text: "なんでもないや", romaji: "nan de mo na i ya" }],
+        translation: "没什么大不了",
+      },
+    ],
+    translation: "果然还是没什么大不了",
+  },
+  {
+    id: "line-57",
+    start: 288.582,
+    end: 290.583,
+    sections: [
+      {
+        start: 288.582,
+        end: 289.598,
+        words: [{ text: "今から", romaji: "ima ka ra" }],
+        translation: "现在",
+      },
+      {
+        start: 289.598,
+        end: 290.583,
+        words: [{ text: "行くよ", romaji: "iku yo" }],
+        translation: "就过去找你",
+      },
+    ],
+    translation: "我现在就过去找你",
+  },
+  {
+    id: "line-58",
+    start: 293.118,
+    end: 295.26,
+    sections: [
+      {
+        start: 293.118,
+        end: 293.868,
+        words: [{ text: "僕ら", romaji: "bo ku ra" }],
+        translation: "我们",
+      },
+      {
+        start: 293.868,
+        end: 294.452,
+        words: [{ text: "タイム", romaji: "ta i mu" }],
+        translation: "时间",
+      },
+      {
+        start: 294.452,
+        end: 295.26,
+        words: [{ text: "フライヤー", romaji: "fu ra i yaa" }],
+        translation: "旅行者",
+      },
+    ],
+    translation: "我们是时间的旅行者",
+  },
+  {
+    id: "line-59",
+    start: 295.26,
+    end: 298.149,
+    sections: [
+      {
+        start: 295.26,
+        end: 296.292,
+        words: [{ text: "時を", romaji: "toki wo" }],
+        translation: "时间",
+      },
+      {
+        start: 296.292,
+        end: 297.459,
+        words: [{ text: "駆け上がる", romaji: "ka ke a ga ru" }],
+        translation: "攀登着",
+      },
+      {
+        start: 297.459,
+        end: 298.149,
+        words: [{ text: "クライマー", romaji: "ku ra i maa" }],
+        translation: "阶梯",
+      },
+    ],
+    translation: "攀登着时间的阶梯",
+  },
+  {
+    id: "line-60",
+    start: 298.149,
+    end: 300.277,
+    sections: [
+      {
+        start: 298.149,
+        end: 299.212,
+        words: [{ text: "時の", romaji: "toki no" }],
+        translation: "时间里",
+      },
+      {
+        start: 299.212,
+        end: 300.277,
+        words: [{ text: "かくれんぼ", romaji: "ka ku ren bo" }],
+        translation: "捉迷藏",
+      },
+    ],
+    translation: "我不想再在时间里捉迷藏",
+  },
+  {
+    id: "line-61",
+    start: 300.277,
+    end: 304.64,
+    sections: [
+      {
+        start: 300.277,
+        end: 302.92,
+        words: [{ text: "はぐれっこ", romaji: "ha gu rekko" }],
+        translation: "走散",
+      },
+      {
+        start: 302.92,
+        end: 304.014,
+        words: [
+          { text: "は", romaji: "wa", translation: "主题助词" },
+          { text: "もう", romaji: "mou", translation: "已经" },
+        ],
+        translation: "已经",
+      },
+      {
+        start: 304.014,
+        end: 304.64,
+        words: [
+          { text: "いい", romaji: "ii", translation: "好" },
+          { text: "よ", romaji: "yo", translation: "语气词" },
+        ],
+        translation: "好了",
+      },
+    ],
+    translation: "和你走散",
+  },
+  {
+    id: "line-62",
+    start: 304.842,
+    end: 306.727,
+    sections: [
+      {
+        start: 304.842,
+        end: 305.342,
+        words: [{ text: "君は", romaji: "kimi wa" }],
+        translation: "你",
+      },
+      {
+        start: 305.342,
+        end: 305.902,
+        words: [{ text: "派手な", romaji: "hade na" }],
+        translation: "嚎啕",
+      },
+      {
+        start: 305.902,
+        end: 306.727,
+        words: [{ text: "クライヤー", romaji: "ku ra i yaa" }],
+        translation: "大哭",
+      },
+    ],
+    translation: "你嚎啕大哭着",
+  },
+  {
+    id: "line-63",
+    start: 306.727,
+    end: 309.602,
+    sections: [
+      {
+        start: 306.727,
+        end: 308.265,
+        words: [{ text: "その涙", romaji: "sono namida" }],
+        translation: "你的泪水",
+      },
+      {
+        start: 308.265,
+        end: 308.762,
+        words: [{ text: "止めて", romaji: "to me te" }],
+        translation: "拭去",
+      },
+      {
+        start: 308.762,
+        end: 309.602,
+        words: [{ text: "みたいな", romaji: "mi ta i na" }],
+        translation: "多想",
+      },
+    ],
+    translation: "我多想拭去你的泪水",
+  },
+  {
+    id: "line-64",
+    start: 309.602,
+    end: 312.463,
+    sections: [
+      {
+        start: 309.602,
+        end: 310.807,
+        words: [{ text: "だけど", romaji: "da ke do" }],
+        translation: "但是",
+      },
+      {
+        start: 310.807,
+        end: 311.575,
+        words: [{ text: "君は", romaji: "kimi wa" }],
+        translation: "你",
+      },
+      {
+        start: 311.575,
+        end: 312.463,
+        words: [{ text: "拒んだ", romaji: "ko ban da" }],
+        translation: "拒绝了",
+      },
+    ],
+    translation: "但是你却拒绝了",
+  },
+  {
+    id: "line-65",
+    start: 312.791,
+    end: 316.017,
+    sections: [
+      {
+        start: 312.791,
+        end: 313.624,
+        words: [{ text: "零れる", romaji: "ko bo re ru" }],
+        translation: "滴落",
+      },
+      {
+        start: 313.624,
+        end: 314.142,
+        words: [{ text: "ままの", romaji: "mama no" }],
+        translation: "就这样",
+      },
+      {
+        start: 314.142,
+        end: 314.775,
+        words: [{ text: "涙を", romaji: "namida wo" }],
+        translation: "泪水",
+      },
+      {
+        start: 314.775,
+        end: 315.119,
+        words: [{ text: "見て", romaji: "mi te" }],
+        translation: "看着",
+      },
+      {
+        start: 315.119,
+        end: 316.017,
+        words: [{ text: "わかった", romaji: "wa kat ta" }],
+        translation: "明白了",
+      },
+    ],
+    translation: "看着你滴落的泪水我明白了",
+  },
+  {
+    id: "line-66",
+    start: 316.342,
+    end: 318.156,
+    sections: [
+      {
+        start: 316.342,
+        end: 317.333,
+        words: [{ text: "嬉しくて", romaji: "u re shi ku te" }],
+        translation: "开心",
+      },
+      {
+        start: 317.333,
+        end: 317.732,
+        words: [{ text: "泣く", romaji: "na ku" }],
+        translation: "哭泣",
+      },
+      {
+        start: 317.732,
+        end: 318.156,
+        words: [{ text: "のは", romaji: "no wa" }],
+        translation: "是",
+      },
+    ],
+    translation: "我开心的泪水",
+  },
+  {
+    id: "line-67",
+    start: 318.156,
+    end: 320.333,
+    sections: [
+      {
+        start: 318.156,
+        end: 319.288,
+        words: [{ text: "悲しくて", romaji: "ka na shi ku te" }],
+        translation: "悲伤",
+      },
+      {
+        start: 319.288,
+        end: 319.845,
+        words: [{ text: "笑う", romaji: "wa rau" }],
+        translation: "笑容",
+      },
+      {
+        start: 319.845,
+        end: 320.333,
+        words: [{ text: "のは", romaji: "no wa" }],
+        translation: "是",
+      },
+    ],
+    translation: "我悲伤的笑容",
+  },
+  {
+    id: "line-68",
+    start: 320.654,
+    end: 325.233,
+    sections: [
+      {
+        start: 320.654,
+        end: 322.784,
+        words: [{ text: "僕の心が", romaji: "boku no ko ko ro ga" }],
+        translation: "我的心",
+      },
+      {
+        start: 322.784,
+        end: 323.201,
+        words: [{ text: "僕を", romaji: "boku wo" }],
+        translation: "自己",
+      },
+      {
+        start: 323.201,
+        end: 324.078,
+        words: [{ text: "追い越した", romaji: "o i ko shi ta" }],
+        translation: "超越",
+      },
+      {
+        start: 324.078,
+        end: 325.233,
+        words: [{ text: "んだよ", romaji: "n da yo" }],
+        translation: "啊",
+      },
+    ],
+    translation: "都是因为我的心超越了自己啊",
+  },
+];
+
+export const songNandemonaiya = defineSongCourse(
+  {
+    id: "song-nandemonaiya",
+    title: "なんでもないや",
+    description: "《なんでもないや》：电影《你的名字。》片尾曲",
+    category: "song",
+    badge: "歌曲 02",
+  },
+  {
+    title: "なんでもないや",
+    artist: "RADWIMPS",
+    audioSrc: "audio/songs/nandemonaiya.mp3",
+    lyrics: lyricDrafts,
+  },
+);

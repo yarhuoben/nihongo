@@ -1,11 +1,4 @@
-import type {
-  SongLyricDraft,
-  SongLyricInput,
-  SongLyricLine,
-  SongLyricSection,
-  SongLyricSectionDraft,
-  SongWord,
-} from "@/lib/courses/types";
+import type { SongLyricDraft, SongLyricInput, SongLyricLine, SongLyricSection, SongLyricSectionDraft, SongWord } from "@/lib/courses/types";
 
 export function clamp(value: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, value));
@@ -64,11 +57,7 @@ function sectionEnd(section: SongLyricSectionDraft): number | null {
   return isFiniteNumber(section.end) ? section.end : null;
 }
 
-function normalizeSections(
-  drafts: SongLyricSectionDraft[],
-  lineStart: number,
-  lineEnd: number,
-): SongLyricSection[] {
+function normalizeSections(drafts: SongLyricSectionDraft[], lineStart: number, lineEnd: number): SongLyricSection[] {
   const sorted = [...drafts].sort((a, b) => (sectionStart(a) ?? Infinity) - (sectionStart(b) ?? Infinity));
 
   return sorted.map((section, index) => {
@@ -84,13 +73,22 @@ function normalizeSections(
     const fallbackEnd = nextStart ?? lineEnd;
     const end = Math.max(start, Math.min(explicitEnd ?? fallbackEnd, lineEnd));
 
+    const normalizedWords: SongWord[] = section.words.map((word: SongWord) => ({
+      ...word,
+      romaji: word.romaji ?? "",
+    }));
+    const words =
+      normalizedWords.length === 1 && section.translation
+        ? normalizedWords.map(({ text, romaji }) => ({
+            text,
+            romaji,
+          }))
+        : normalizedWords;
+
     return {
       start,
       end,
-      words: section.words.map((word: SongWord) => ({
-        ...word,
-        romaji: word.romaji ?? "",
-      })),
+      words,
       translation: section.translation,
     };
   });
@@ -100,14 +98,14 @@ export function normalizeLyrics(inputs: SongLyricInput[]): SongLyricLine[] {
   const lines = inputs
     .map((item, index) => (typeof item === "string" ? parseLrcLine(item, index) : item))
     .filter((line): line is SongLyricDraft => line !== null)
-    .map((line) => {
+    .map(line => {
       const firstSectionStart = line.sections
         .map(section => sectionStart(section))
         .filter((value): value is number => value !== null)
         .sort((a, b) => a - b)[0];
       return {
         ...line,
-        start: isFiniteNumber(line.start) ? line.start : firstSectionStart ?? 0,
+        start: isFiniteNumber(line.start) ? line.start : (firstSectionStart ?? 0),
       };
     })
     .sort((a, b) => a.start - b.start);
@@ -115,11 +113,7 @@ export function normalizeLyrics(inputs: SongLyricInput[]): SongLyricLine[] {
   return lines.map((line, index) => {
     const nextStart = lines[index + 1]?.start;
     const explicitEnd = isFiniteNumber(line.end) && line.end > line.start ? line.end : null;
-    const inferredEnd =
-      explicitEnd ??
-      (typeof nextStart === "number" && nextStart > line.start
-        ? nextStart
-        : line.start + DEFAULT_LINE_DURATION);
+    const inferredEnd = explicitEnd ?? (typeof nextStart === "number" && nextStart > line.start ? nextStart : line.start + DEFAULT_LINE_DURATION);
 
     return {
       id: line.id,

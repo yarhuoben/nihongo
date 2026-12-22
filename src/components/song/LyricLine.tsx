@@ -61,7 +61,7 @@ export default function LyricLine({
                   </span>
                 ))}
               </span>
-              {showTranslation && section.translation ? (
+              {showTranslation && line.sections.length > 1 && section.translation ? (
                 <span className="flex w-full items-center gap-2">
                   <span className="h-0.5 flex-1 bg-[#dce9f2]" />
                   <span className="shrink-0 whitespace-nowrap text-xs font-bold leading-none text-[#466397]">{section.translation}</span>

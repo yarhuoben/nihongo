@@ -55,8 +55,6 @@ export default function SongWorkbench({ course }: { course: SongCourse }) {
         </Link>
       </section>
 
-      <SongPlayer playing={audio.playing} currentTime={audio.currentTime} duration={audio.duration} lines={lyrics} activeLineIndex={activeLineIndex} onToggle={audio.toggle} onSeek={audio.seek} onStepLine={handleStepLine} />
-
       <section className="ba-panel flex flex-wrap items-center gap-4">
         <label className="ba-switch text-sm">
           <input type="checkbox" role="switch" checked={showRomaji} onChange={event => setShowRomaji(event.target.checked)} aria-label="显示罗马音" />
@@ -68,7 +66,25 @@ export default function SongWorkbench({ course }: { course: SongCourse }) {
         </label>
       </section>
 
-      <LyricsViewer lines={lyrics} currentTime={audio.currentTime} activeLineIndex={activeLineIndex} showRomaji={showRomaji} showTranslation={showTranslation} follow={follow} onFollowChange={setFollow} onLineClick={handleLineClick} onSectionClick={handleSectionClick} />
+      <LyricsViewer
+        lines={lyrics}
+        currentTime={audio.currentTime}
+        activeLineIndex={activeLineIndex}
+        showRomaji={showRomaji}
+        showTranslation={showTranslation}
+        follow={follow}
+        playing={audio.playing}
+        canPlay={audio.duration > 0}
+        canStepPrevious={activeLineIndex > 0}
+        canStepNext={activeLineIndex >= 0 && activeLineIndex < lyrics.length - 1}
+        onFollowChange={setFollow}
+        onToggle={audio.toggle}
+        onStepLine={handleStepLine}
+        onLineClick={handleLineClick}
+        onSectionClick={handleSectionClick}
+      />
+
+      <SongPlayer currentTime={audio.currentTime} duration={audio.duration} onSeek={audio.seek} />
 
       {toast ? <BaToast message={toast.message} toastId={toast.id} /> : null}
     </div>
