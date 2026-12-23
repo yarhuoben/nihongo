@@ -27,13 +27,13 @@ function useBaEffects() {
 
 function ShellLayout() {
   return (
-    <>
+    <div className="ba-app-shell flex flex-1 flex-col">
       <SiteHeader />
       <main className="ba-main flex-1">
         <Outlet />
       </main>
       <BottomNav />
-    </>
+    </div>
   );
 }
 
@@ -57,7 +57,7 @@ export default function App() {
   }, [pathname]);
 
   return (
-    <div className="ba-theme ba-shell ba-app-shell flex min-h-screen flex-col" data-ba-effects="3">
+    <div className="ba-theme ba-shell flex flex-col" data-ba-effects="3">
       <Routes>
         <Route element={<ShellLayout />}>
           <Route path="/" element={<HomePage />} />

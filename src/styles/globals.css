@@ -151,10 +151,6 @@ body {
   font-family: "Noto Sans", "BA Rounded", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
 }
 
-.ba-main {
-  padding-bottom: calc(var(--ba-bottom-nav-height, 78px) + 1.5rem);
-}
-
 .ba-title-cn {
   font-family: "BA Rounded", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
   font-weight: 800;

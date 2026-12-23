@@ -17,7 +17,7 @@
 .ba-theme button{color:inherit}
 .ba-theme :focus-visible{outline:3px solid var(--ba-navy);outline-offset:5px}
 .ba-theme [hidden]{display:none!important}
-.ba-shell{min-height:100vh;position:relative;background:#b7e0f6 url("/ba/background/Scenario_Bg.png") center top / cover no-repeat}
+.ba-shell{min-height:100vh;min-height:100dvh;position:relative;background:#b7e0f6 url("/ba/background/Scenario_Bg.png") center top / cover no-repeat}
 /* The grid, crosses and speckles are in Scenario_Bg itself. Two additive polygon
    layers breathe in opposite phase (TweenAlpha: .2↔.5, 1.25s each way).
    Screen blend is a browser approximation of the original NGUI additive material. */
