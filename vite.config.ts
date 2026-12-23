@@ -79,12 +79,12 @@ export default defineConfig(({ mode }) => {
               handler: "CacheFirst",
               options: {
                 cacheName: "song-audio",
-                expiration: { maxEntries: 30, maxAgeSeconds: 60 * 60 * 24 * 30 },
+                expiration: { maxEntries: 200, maxAgeSeconds: 60 * 60 * 24 * 30 },
                 cacheableResponse: { statuses: [0, 200] },
               },
             },
             {
-              urlPattern: /\.(wasm|onnx|mjs)$/i,
+              urlPattern: /\.(wasm|onnx|mjs)$|\/models\/labels\.json$/i,
               handler: "CacheFirst",
               options: {
                 cacheName: "ort-assets",
