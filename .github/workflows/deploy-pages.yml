@@ -39,6 +39,8 @@ jobs:
         run: pnpm lint
 
       - name: Build
+        env:
+          VITE_BASE_PATH: ${{ vars.VITE_BASE_PATH || format('/{0}/', github.event.repository.name) }}
         run: pnpm build
 
       - name: Create SPA 404 fallback

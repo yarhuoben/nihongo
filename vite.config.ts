@@ -2,7 +2,7 @@ import { fileURLToPath, URL } from "node:url";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { VitePWA } from "vite-plugin-pwa";
-import { defineConfig, type Plugin } from "vite";
+import { defineConfig, loadEnv, type Plugin } from "vite";
 
 /** Vite dev 会给动态 import 的 .mjs 加 ?import，但 public/*.mjs 禁止作为源码模块转换。 */
 function ortPublicMjsPlugin(): Plugin {
@@ -33,8 +33,16 @@ function ortPublicMjsPlugin(): Plugin {
   };
 }
 
-export default defineConfig(({ command, isPreview }) => {
-  const base = command === "build" || isPreview ? "/nihongo/" : "/";
+function normalizeBase(value: string | undefined): string {
+  const trimmed = (value ?? "").trim();
+  if (!trimmed || trimmed === "/") return "/";
+  const withLeading = trimmed.startsWith("/") ? trimmed : `/${trimmed}`;
+  return withLeading.endsWith("/") ? withLeading : `${withLeading}/`;
+}
+
+export default defineConfig(({ mode }) => {
+  const env = loadEnv(mode, process.cwd(), "");
+  const base = normalizeBase(env.VITE_BASE_PATH);
 
   return {
     base,
