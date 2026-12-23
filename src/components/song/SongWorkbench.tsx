@@ -7,7 +7,7 @@ import CourseHeader from "@/components/CourseHeader";
 import SongPlayer from "@/components/song/SongPlayer";
 import LyricsViewer from "@/components/song/LyricsViewer";
 import { assetPath } from "@/lib/assetPath";
-import { clamp, findActiveLineIndex, normalizeLyrics, normalizeSectionRange } from "@/lib/song/lyrics";
+import { findActiveLineIndex, normalizeLyrics, normalizeSectionRange } from "@/lib/song/lyrics";
 
 export default function SongWorkbench({ course }: { course: SongCourse }) {
   const song = course.song;
@@ -33,12 +33,6 @@ export default function SongWorkbench({ course }: { course: SongCourse }) {
     audio.playRange(line.start, line.end);
   };
 
-  const handleStepLine = (offset: number) => {
-    const base = activeLineIndex >= 0 ? activeLineIndex : 0;
-    const nextIndex = clamp(base + offset, 0, lyrics.length - 1);
-    audio.seek(Math.max(0, lyrics[nextIndex].start - 0.05));
-  };
-
   return (
     <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-8 sm:px-8">
       <CourseHeader
@@ -58,6 +52,10 @@ export default function SongWorkbench({ course }: { course: SongCourse }) {
           <input type="checkbox" role="switch" checked={showTranslation} onChange={event => setShowTranslation(event.target.checked)} aria-label="显示译文" />
           译文
         </label>
+        <label className="ba-switch ml-auto text-sm">
+          <input type="checkbox" role="switch" checked={follow} onChange={event => setFollow(event.target.checked)} aria-label="歌词跟随" />
+          歌词跟随
+        </label>
       </section>
 
       <LyricsViewer
@@ -69,11 +67,8 @@ export default function SongWorkbench({ course }: { course: SongCourse }) {
         follow={follow}
         playing={audio.playing}
         canPlay={audio.duration > 0}
-        canStepPrevious={activeLineIndex > 0}
-        canStepNext={activeLineIndex >= 0 && activeLineIndex < lyrics.length - 1}
         onFollowChange={setFollow}
         onToggle={audio.toggle}
-        onStepLine={handleStepLine}
         onLineClick={handleLineClick}
         onSectionClick={handleSectionClick}
       />

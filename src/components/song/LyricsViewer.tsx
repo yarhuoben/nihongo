@@ -11,11 +11,8 @@ interface LyricsViewerProps {
   follow: boolean;
   playing: boolean;
   canPlay: boolean;
-  canStepPrevious: boolean;
-  canStepNext: boolean;
   onFollowChange: (value: boolean) => void;
   onToggle: () => void;
-  onStepLine: (offset: number) => void;
   onLineClick: (line: SongLyricLine) => void;
   onSectionClick: (section: SongLyricSection) => void;
 }
@@ -29,11 +26,8 @@ export default function LyricsViewer({
   follow,
   playing,
   canPlay,
-  canStepPrevious,
-  canStepNext,
   onFollowChange,
   onToggle,
-  onStepLine,
   onLineClick,
   onSectionClick,
 }: LyricsViewerProps) {
@@ -41,6 +35,7 @@ export default function LyricsViewer({
   const lyricsRef = useRef<HTMLDivElement | null>(null);
   const followArmedRef = useRef(false);
   const previousTimeRef = useRef(currentTime);
+  const previousFollowRef = useRef(follow);
 
   useEffect(() => {
     if (playing || currentTime !== previousTimeRef.current) {
@@ -48,6 +43,11 @@ export default function LyricsViewer({
     }
     previousTimeRef.current = currentTime;
   }, [playing, currentTime]);
+
+  useEffect(() => {
+    if (follow && !previousFollowRef.current) followArmedRef.current = true;
+    previousFollowRef.current = follow;
+  }, [follow]);
 
   useEffect(() => {
     if (!follow || !followArmedRef.current || activeLineIndex < 0) return;
@@ -74,20 +74,10 @@ export default function LyricsViewer({
         <div className="ml-auto flex flex-wrap items-center gap-2">
           <button
             type="button"
-            className="ba-button ba-button--sm ba-button--flat ba-button--secondary"
-            onClick={() => {
-              followArmedRef.current = true;
-              onStepLine(-1);
-            }}
-            disabled={!canStepPrevious}
-          >
-            上一句
-          </button>
-          <button
-            type="button"
             className="ba-button ba-button--flat ba-button--icon"
             onClick={() => {
               followArmedRef.current = true;
+              if (!playing) onFollowChange(true);
               onToggle();
             }}
             disabled={!canPlay}
@@ -103,28 +93,6 @@ export default function LyricsViewer({
                 <path d="M8 5v14l11-7z" fill="#2d4664" />
               </svg>
             )}
-          </button>
-          <button
-            type="button"
-            className="ba-button ba-button--sm ba-button--flat ba-button--secondary"
-            onClick={() => {
-              followArmedRef.current = true;
-              onStepLine(1);
-            }}
-            disabled={!canStepNext}
-          >
-            下一句
-          </button>
-          <button
-            type="button"
-            className="ba-button ba-button--sm ba-button--flat ba-button--toggle"
-            aria-pressed={follow}
-            onClick={() => {
-              if (!follow) followArmedRef.current = true;
-              onFollowChange(!follow);
-            }}
-          >
-            {follow ? "正在跟随" : "恢复跟随"}
           </button>
         </div>
       </div>
