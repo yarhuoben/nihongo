@@ -7,3 +7,4 @@ vite.config.d.ts
 pnpm-debug.log*
 .DS_Store
 .codebuddy/
+src/courses/*.json
